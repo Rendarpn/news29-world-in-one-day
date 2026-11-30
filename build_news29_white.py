@@ -865,15 +865,16 @@ colw = 1420 // 4
 # REV4: place-name category colours (winner pattern 20 Nov #1) — no NAVY here,
 # navy at 17px reads as black on the honey cream.
 BLUE = (30, 90, 150)
-GREEN = (34, 138, 58)
-TEAL = (0, 128, 128)
-SLATE_PURPLE = (96, 70, 130)
-ORANGE = (200, 110, 30)
+GREEN = (16, 96, 36)
+TEAL = (0, 90, 90)
+SLATE_PURPLE = (70, 45, 110)
+ORANGE = (170, 80, 10)
+BRONZE_DARK = (120, 80, 10)  # REV6: dark bronze for place name #32 only; GOLD2 global untouched
 CATCOL = {10: BLUE, 11: CRIMSON, 12: SLATE_PURPLE, 13: GREEN, 14: CRIMSON,
           15: CRIMSON, 16: TEAL, 17: BLUE, 18: BLUE, 19: GREEN, 20: CRIMSON,
           21: CRIMSON, 22: BLUE, 23: BLUE, 24: ORANGE, 25: CRIMSON, 26: BLUE,
           27: CRIMSON, 28: GREEN, 29: ORANGE, 30: CRIMSON, 31: CRIMSON,
-          32: GOLD2}
+          32: BRONZE_DARK}
 for ci, col in enumerate(cols):
     cx0 = MX + ci*colw
     yy = AY + 48
