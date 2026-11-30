@@ -1,0 +1,454 @@
+[
+  {
+    "box": "masthead",
+    "lines": 1,
+    "last_bottom": 160,
+    "text": "Sunday 29 November 2026"
+  },
+  {
+    "box": "deck",
+    "lines": 1,
+    "last_bottom": 206,
+    "text": "Spain's right wins \u2014 S\u00e1nchez concedes after eight years  \u00b7  a wedding bombed in "
+  },
+  {
+    "box": "timeline",
+    "lines": 1,
+    "last_bottom": 262,
+    "text": "SUNDAY IN UTC 08:00 Madrid polls open ~08:30 Russia claims 1,017 drones 19:00 Madrid polls close ~21:00 PP claims victory ~22:00 Sanchez concedes"
+  },
+  {
+    "box": "num1",
+    "lines": 1,
+    "last_bottom": 360,
+    "text": "drones downed in one night"
+  },
+  {
+    "box": "num2",
+    "lines": 1,
+    "last_bottom": 360,
+    "text": "killed in Myanmar raids, 3 days"
+  },
+  {
+    "box": "num3",
+    "lines": 1,
+    "last_bottom": 360,
+    "text": "hurt in Kunar blast \u2014 10 dead"
+  },
+  {
+    "box": "num4",
+    "lines": 1,
+    "last_bottom": 360,
+    "text": "seats at stake \u2014 176 to rule"
+  },
+  {
+    "box": "num5",
+    "lines": 1,
+    "last_bottom": 360,
+    "text": "miles off Burgos, Philippines"
+  },
+  {
+    "box": "num6",
+    "lines": 1,
+    "last_bottom": 360,
+    "text": "Brentford 4\u20130 at Old Trafford"
+  },
+  {
+    "box": "s1-kicker",
+    "lines": 1,
+    "last_bottom": 748,
+    "text": "MADRID \u2014 ELECTION"
+  },
+  {
+    "box": "s1-head",
+    "lines": 2,
+    "last_bottom": 880,
+    "text": "Spain votes: the right leads as S\u00e1nchez fights to survive"
+  },
+  {
+    "box": "s1-deck",
+    "lines": 2,
+    "last_bottom": 952,
+    "text": "PP 132, PSOE 115, Vox 52 \u2014 the right takes 186 of 350 seats. Turnout near 80%, a"
+  },
+  {
+    "box": "s1-why",
+    "lines": 1,
+    "last_bottom": 986,
+    "text": "WHY IT MATTERS   Spain could seat its first far-right ministers since Franco."
+  },
+  {
+    "box": "s1-src",
+    "lines": 1,
+    "last_bottom": 1016,
+    "text": "Reuters \u00b7 El Pa\u00eds (Interior Ministry results)"
+  },
+  {
+    "box": "s2-kicker",
+    "lines": 1,
+    "last_bottom": 576,
+    "text": "SHAN STATE, MYANMAR \u2014 WAR"
+  },
+  {
+    "box": "s2-head",
+    "lines": 2,
+    "last_bottom": 646,
+    "text": "Air strike hits a wedding: 21 of 59 killed in junta raids"
+  },
+  {
+    "box": "s2-deck",
+    "lines": 2,
+    "last_bottom": 698,
+    "text": "Strikes over three days hit a wedding in Moe Bye, a market and a school-temple. "
+  },
+  {
+    "box": "s2-src",
+    "lines": 1,
+    "last_bottom": 721,
+    "text": "AFP \u00b7 Reuters"
+  },
+  {
+    "box": "s3-kicker",
+    "lines": 1,
+    "last_bottom": 884,
+    "text": "KYIV \u2014 WAR"
+  },
+  {
+    "box": "s3-head",
+    "lines": 1,
+    "last_bottom": 920,
+    "text": "1,017 drones in a single night over Russia"
+  },
+  {
+    "box": "s3-deck",
+    "lines": 2,
+    "last_bottom": 972,
+    "text": "Russia claims a second night of 1,000-plus interceptions. Ukraine says it downed"
+  },
+  {
+    "box": "s3-src",
+    "lines": 1,
+    "last_bottom": 995,
+    "text": "Russian Defence Ministry \u00b7 AP"
+  },
+  {
+    "box": "s4-kicker",
+    "lines": 1,
+    "last_bottom": 1211,
+    "text": "KUNAR, AFGHANISTAN \u2014 DISASTER"
+  },
+  {
+    "box": "s4-head",
+    "lines": 1,
+    "last_bottom": 1243,
+    "text": "Blast beside a school kills 10, hurts 110"
+  },
+  {
+    "box": "s4-deck",
+    "lines": 2,
+    "last_bottom": 1285,
+    "text": "A mining explosives store next to a primary school in Asadabad blew up; most of "
+  },
+  {
+    "box": "s4-src",
+    "lines": 1,
+    "last_bottom": 1306,
+    "text": "AP \u00b7 UNICEF"
+  },
+  {
+    "box": "s5-kicker",
+    "lines": 1,
+    "last_bottom": 1211,
+    "text": "ILOCOS NORTE \u2014 MARITIME STANDOFF"
+  },
+  {
+    "box": "s5-head",
+    "lines": 2,
+    "last_bottom": 1273,
+    "text": "Philippines challenges Chinese survey ship"
+  },
+  {
+    "box": "s5-deck",
+    "lines": 2,
+    "last_bottom": 1315,
+    "text": "Coast guard aircraft and ships confronted the research vessel Tan Suo Er Hao, ac"
+  },
+  {
+    "box": "s5-src",
+    "lines": 1,
+    "last_bottom": 1336,
+    "text": "Reuters \u00b7 Philippine Coast Guard"
+  },
+  {
+    "box": "s6-kicker",
+    "lines": 1,
+    "last_bottom": 1211,
+    "text": "MANCHESTER \u2014 FOOTBALL"
+  },
+  {
+    "box": "s6-head",
+    "lines": 1,
+    "last_bottom": 1243,
+    "text": "Brentford rout United 4-0 at Old Trafford"
+  },
+  {
+    "box": "s6-deck",
+    "lines": 2,
+    "last_bottom": 1285,
+    "text": "Callum Wilson scored twice on Pochettino's home debut. United sit 19th; Brentfor"
+  },
+  {
+    "box": "s6-src",
+    "lines": 1,
+    "last_bottom": 1306,
+    "text": "AP \u00b7 The Times"
+  },
+  {
+    "box": "s7-kicker",
+    "lines": 1,
+    "last_bottom": 1533,
+    "text": "TIRANA \u2014 PROTESTS"
+  },
+  {
+    "box": "s7-head",
+    "lines": 2,
+    "last_bottom": 1595,
+    "text": "Independence Day turns to clashes in Tirana"
+  },
+  {
+    "box": "s7-deck",
+    "lines": 2,
+    "last_bottom": 1637,
+    "text": "Water cannon and tear gas against crowds demanding PM Rama quit; 12 more hurt on"
+  },
+  {
+    "box": "s7-src",
+    "lines": 1,
+    "last_bottom": 1658,
+    "text": "Reuters \u00b7 AP"
+  },
+  {
+    "box": "s8-kicker",
+    "lines": 1,
+    "last_bottom": 1533,
+    "text": "TAIPEI \u2014 ELECTION"
+  },
+  {
+    "box": "s8-head",
+    "lines": 1,
+    "last_bottom": 1565,
+    "text": "Taiwan votes; Beijing answers back"
+  },
+  {
+    "box": "s8-deck",
+    "lines": 2,
+    "last_bottom": 1607,
+    "text": "KMT holds Taipei 53.7\u201345.7; DPP doubles its local seats. Beijing calls reunifica"
+  },
+  {
+    "box": "s8-src",
+    "lines": 1,
+    "last_bottom": 1628,
+    "text": "CEC \u00b7 BBC \u00b7 Reuters"
+  },
+  {
+    "box": "s9-kicker",
+    "lines": 1,
+    "last_bottom": 1533,
+    "text": "KAMCHATKA \u2014 EARTHQUAKE"
+  },
+  {
+    "box": "s9-head",
+    "lines": 1,
+    "last_bottom": 1565,
+    "text": "M6.7 quake strikes Russia's far east"
+  },
+  {
+    "box": "s9-deck",
+    "lines": 2,
+    "last_bottom": 1607,
+    "text": "An offshore tremor rattles the volcanic Kamchatka peninsula. Deep and far from t"
+  },
+  {
+    "box": "s9-src",
+    "lines": 1,
+    "last_bottom": 1628,
+    "text": "USGS \u00b7 GFZ"
+  },
+  {
+    "box": "also10",
+    "lines": 2,
+    "last_bottom": 1783,
+    "text": "10  Jerusalem \u2014 Netanyahu offers Eisenkot first term (BBC)"
+  },
+  {
+    "box": "also11",
+    "lines": 2,
+    "last_bottom": 1825,
+    "text": "11  Gaza \u2014 Israeli strike kills two MSF aid workers (Reuters)"
+  },
+  {
+    "box": "also12",
+    "lines": 2,
+    "last_bottom": 1867,
+    "text": "12  Los Angeles \u2014 M5.0 quake off Manhattan Beach (AP)"
+  },
+  {
+    "box": "also13",
+    "lines": 2,
+    "last_bottom": 1909,
+    "text": "13  Lusail \u2014 Antonelli wins Qatar GP, 10th win (Reuters)"
+  },
+  {
+    "box": "also14",
+    "lines": 2,
+    "last_bottom": 1951,
+    "text": "14  Riyadh \u2014 coalition strikes 19 Houthi targets (AP)"
+  },
+  {
+    "box": "also15",
+    "lines": 2,
+    "last_bottom": 1993,
+    "text": "15  Islamabad \u2014 Pakistan sends troops to Saudi Arabia (AP)"
+  },
+  {
+    "box": "also-col0",
+    "lines": 6,
+    "last_bottom": 1995
+  },
+  {
+    "box": "also16",
+    "lines": 2,
+    "last_bottom": 1783,
+    "text": "16  Gulf of Oman \u2014 US disables ship breaching Iran blockade (AP)"
+  },
+  {
+    "box": "also17",
+    "lines": 2,
+    "last_bottom": 1825,
+    "text": "17  Bern \u2014 Switzerland votes to ease arms export rules (Globe Recap)"
+  },
+  {
+    "box": "also18",
+    "lines": 2,
+    "last_bottom": 1867,
+    "text": "18  Melbourne \u2014 Wilson sworn in as first female premier (10 News)"
+  },
+  {
+    "box": "also19",
+    "lines": 2,
+    "last_bottom": 1909,
+    "text": "19  Wellington \u2014 Tall Blacks qualify for 2027 World Cup (NZ Herald)"
+  },
+  {
+    "box": "also20",
+    "lines": 2,
+    "last_bottom": 1951,
+    "text": "20  Moe Bye \u2014 rescuers search the wedding ruins (AFP)"
+  },
+  {
+    "box": "also21",
+    "lines": 2,
+    "last_bottom": 1993,
+    "text": "21  Mrauk-U \u2014 nine killed at a market in Rakhine (AFP)"
+  },
+  {
+    "box": "also-col1",
+    "lines": 6,
+    "last_bottom": 1995
+  },
+  {
+    "box": "also22",
+    "lines": 2,
+    "last_bottom": 1783,
+    "text": "22  Madrid \u2014 polls close 20:00 CET; count tonight (Reuters)"
+  },
+  {
+    "box": "also23",
+    "lines": 2,
+    "last_bottom": 1825,
+    "text": "23  Taipei \u2014 KMT holds capital, Chiang 53.7\u201345.7 (Reuters)"
+  },
+  {
+    "box": "also24",
+    "lines": 2,
+    "last_bottom": 1867,
+    "text": "24  Tirana \u2014 students call day two of protests (Reuters)"
+  },
+  {
+    "box": "also25",
+    "lines": 2,
+    "last_bottom": 1909,
+    "text": "25  Kyiv \u2014 Zelensky: 1,960+ drones, 1,600+ bombs in a week (AP)"
+  },
+  {
+    "box": "also26",
+    "lines": 2,
+    "last_bottom": 1951,
+    "text": "26  Beijing \u2014 China insists on reunification after DPP gains (BBC)"
+  },
+  {
+    "box": "also27",
+    "lines": 2,
+    "last_bottom": 1993,
+    "text": "27  Tehran \u2014 Iran 'used Starlink' for drone control (Washington Post)"
+  },
+  {
+    "box": "also-col2",
+    "lines": 6,
+    "last_bottom": 1995
+  },
+  {
+    "box": "also28",
+    "lines": 2,
+    "last_bottom": 1783,
+    "text": "28  Montevideo \u2014 Palmeiras lift a 4th Libertadores (Reuters)"
+  },
+  {
+    "box": "also29",
+    "lines": 2,
+    "last_bottom": 1825,
+    "text": "29  Tbilisi \u2014 tens of thousands rally for the EU (AFP)"
+  },
+  {
+    "box": "also30",
+    "lines": 2,
+    "last_bottom": 1867,
+    "text": "30  West Bank \u2014 Israeli forces fatally shoot a Palestinian (AP)"
+  },
+  {
+    "box": "also31",
+    "lines": 2,
+    "last_bottom": 1909,
+    "text": "31  Gaza \u2014 Hamas says strike targeted al-Hayya son (AP)"
+  },
+  {
+    "box": "also32",
+    "lines": 2,
+    "last_bottom": 1951,
+    "text": "32  California \u2014 Mike Love, Beach Boys co-founder, dies at 85 (Zark)"
+  },
+  {
+    "box": "also-col3",
+    "lines": 5,
+    "last_bottom": 1953
+  },
+  {
+    "box": "map-cities",
+    "lines": 2,
+    "last_bottom": 1887,
+    "text": "Madrid \u00b7 Shan \u00b7 Kyiv \u00b7 Kunar \u00b7 Ilocos \u00b7 Manchester \u00b7 Tirana \u00b7 Taipei \u00b7 Kamchatka"
+  },
+  {
+    "box": "datecheck",
+    "lines": 3,
+    "last_bottom": 1980,
+    "text": "Every story happened on or was first reported on Sunday 29 Nov 2026. Left out: U"
+  },
+  {
+    "box": "footer-legend",
+    "lines": 1,
+    "last_bottom": 2034,
+    "text": "OFFICIAL authority's own word  \u00b7  REPORTED named outlets  \u00b7  CLAIM one side's ac"
+  }
+]

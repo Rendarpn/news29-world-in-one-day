@@ -844,7 +844,7 @@ also = [
     (15, "Islamabad — Pakistan sends troops to Saudi Arabia (AP)"),
     (16, "Gulf of Oman — US disables ship breaching Iran blockade (AP)"),
     (17, "Bern — Switzerland votes to ease arms export rules (Globe Recap)"),
-    (18, "Melbourne — Wilson sworn in as Victoria's first female Liberal premier (10 News)"),
+    (18, "Melbourne — Wilson sworn in as first female premier (10 News)"),
     (19, "Wellington — Tall Blacks qualify for 2027 World Cup (NZ Herald)"),
     (20, "Moe Bye — rescuers search the wedding ruins (AFP)"),
     (21, "Mrauk-U — nine killed at a market in Rakhine (AFP)"),
@@ -862,6 +862,18 @@ also = [
 ]
 cols = [also[0:6], also[6:12], also[12:18], also[18:23]]
 colw = 1420 // 4
+# REV4: place-name category colours (winner pattern 20 Nov #1) — no NAVY here,
+# navy at 17px reads as black on the honey cream.
+BLUE = (30, 90, 150)
+GREEN = (34, 138, 58)
+TEAL = (0, 128, 128)
+SLATE_PURPLE = (96, 70, 130)
+ORANGE = (200, 110, 30)
+CATCOL = {10: BLUE, 11: CRIMSON, 12: SLATE_PURPLE, 13: GREEN, 14: CRIMSON,
+          15: CRIMSON, 16: TEAL, 17: BLUE, 18: BLUE, 19: GREEN, 20: CRIMSON,
+          21: CRIMSON, 22: BLUE, 23: BLUE, 24: ORANGE, 25: CRIMSON, 26: BLUE,
+          27: CRIMSON, 28: GREEN, 29: ORANGE, 30: CRIMSON, 31: CRIMSON,
+          32: GOLD2}
 for ci, col in enumerate(cols):
     cx0 = MX + ci*colw
     yy = AY + 48
@@ -870,6 +882,18 @@ for ci, col in enumerate(cols):
         textbox(d, f"also{n}", f"{n}  {t}", SANS(17), cx0, yy, colw-14, (44, 38, 30), lh=20, max_lines=2)
         # recolour number: draw red number over start
         d.text((cx0, yy), str(n), font=SANS_B(17), fill=CRIMSON)
+        # recolour place name: bold is wider than regular, so overdrawing the
+        # dark glyphs leaves ghost strokes — erase the regular glyphs first
+        # (cream rect over the place span only), then draw bold coloured name
+        # NOTE: wrap() collapses the two spaces after the number to ONE, so the
+        # drawn place name starts at textlength(f"{n} ") — using two spaces
+        # (as first tried) lands the bold name ~5px too far right and leaves
+        # the regular first-letter stem visible as a dark sliver.
+        place = t.split(" — ")[0]
+        x_place = cx0 + d.textlength(f"{n} ", font=SANS(17))
+        pw = d.textlength(place, font=SANS(17))
+        d.rectangle([x_place - 1, yy - 2, x_place + pw + 1, yy + 20], fill=CREAM)
+        d.text((x_place, yy), place, font=SANS_B(17), fill=CATCOL[n])
         yy += 42
     LOG.append({"box": f"also-col{ci}", "lines": len(col), "last_bottom": yy})
 
