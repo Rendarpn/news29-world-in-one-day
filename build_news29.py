@@ -4,8 +4,8 @@ import json, os, textwrap
 from PIL import Image, ImageDraw, ImageFont
 
 W = H = 2048
-CREAM = (236, 221, 192)
-CREAM2 = (247, 238, 216)
+CREAM = (255, 255, 255)
+CREAM2 = (255, 255, 255)
 NAVY = (16, 32, 56)
 NAVY2 = (10, 34, 64)
 NAVY3 = (28, 36, 64)
@@ -858,10 +858,11 @@ colw = 1420 // 4
 # REV4: place-name category colours (winner pattern 20 Nov #1) — no NAVY here,
 # navy at 17px reads as black on the honey cream.
 BLUE = (30, 90, 150)
-GREEN = (34, 138, 58)
-TEAL = (0, 128, 128)
-SLATE_PURPLE = (96, 70, 130)
-ORANGE = (200, 110, 30)
+GREEN = (16, 96, 36)
+TEAL = (0, 90, 90)
+SLATE_PURPLE = (70, 45, 110)
+ORANGE = (170, 80, 10)
+BRONZE_DARK = (120, 80, 10)  # REV6: dark bronze for place name #32 only; GOLD2 global untouched
 CATCOL = {10: BLUE, 11: CRIMSON, 12: SLATE_PURPLE, 13: CRIMSON, 14: CRIMSON,
           15: TEAL, 16: BLUE, 17: BLUE, 18: BLUE, 19: ORANGE, 20: CRIMSON,
           21: BLUE, 22: CRIMSON, 23: ORANGE, 24: CRIMSON, 25: CRIMSON}
@@ -946,10 +947,10 @@ textbox(d, "footer-legend", "OFFICIAL authority's own word  ·  REPORTED named o
         SANS_B(18), MX, 2010, 1450, (66, 58, 46), lh=24)
 ft = "NEWS-29 — THE WORLD IN ONE DAY"; d.text((W-MX-d.textlength(ft, font=SANS_B(18)), 2010), ft, font=SANS_B(18), fill=CRIMSON)
 
-img.save(os.path.join(os.path.dirname(os.path.abspath(__file__)), "entry.png"))
-img.resize((300, 300), Image.LANCZOS).save(os.path.join(os.path.dirname(os.path.abspath(__file__)), "entry-300px.jpg"), quality=92)
-with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "measurement-log.json"), "w") as f:
+img.save(os.path.join(os.path.dirname(os.path.abspath(__file__)), "entry-white.png"))
+img.resize((300, 300), Image.LANCZOS).save(os.path.join(os.path.dirname(os.path.abspath(__file__)), "entry-white-300px.jpg"), quality=92)
+with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "measurement-log-white.json"), "w") as f:
     json.dump(LOG, f, indent=2)
-print("saved entry.png 2048x2048, boxes:", len(LOG))
+print("saved entry-white.png 2048x2048, boxes:", len(LOG))
 for e in LOG:
     print(e["box"], e["lines"], "bottom", e["last_bottom"])
