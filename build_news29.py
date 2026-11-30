@@ -192,36 +192,63 @@ rt = "32 STORIES  ·  8 REGIONS  ·  ALL FROM SUNDAY 29 NOVEMBER 2026"
 d.text((W - MX - d.textlength(rt, font=SANS_B(22)), 9), rt, font=SANS_B(22), fill=GOLD)
 
 # ---- 2. Masthead ----
-textbox(d, "masthead", "Sunday 29 November 2026", SERIF_B(112), MX, 48, CW, NAVY2, lh=118, align="center")
+textbox(d, "masthead", "Sunday 29 November 2026", SERIF_B(108), MX, 48, CW, NAVY2, lh=112, align="center")
 # ---- 3. Deck ----
 textbox(d, "deck", "Spain's right wins — Sánchez concedes after eight years  ·  a wedding bombed in Myanmar  ·  1,017 drones over Russia",
-        SERIF_BI(28), MX+40, 178, CW-80, CRIMSON, lh=36, align="center")
-d.line([MX, 228, W-MX, 228], fill=(158, 138, 108), width=2)
+        SERIF_BI(28), MX+40, 170, CW-80, CRIMSON, lh=36, align="center")
+d.line([MX, 218, W-MX, 218], fill=(158, 138, 108), width=2)
 
-# ---- 4. Numbers strip y 238-350 ----
+# ---- 3b. Timeline strip y 226-262: SUNDAY IN UTC, verified times only ----
+tl_y = 226
+d.text((MX, tl_y+2), "SUNDAY IN UTC", font=SANS_B(22), fill=CRIMSON)
+tl_entries = [
+    ("08:00", "Madrid polls open"),
+    ("≈08:30", "Russia claims 1,017 drones"),
+    ("19:00", "Madrid polls close"),
+    ("≈21:00", "PP claims victory"),
+    ("≈22:00", "Sánchez concedes"),
+]
+_lab_w = d.textlength("SUNDAY IN UTC", font=SANS_B(22))
+_ew = []
+_tot = _lab_w
+for _t, _l in tl_entries:
+    _w = d.textlength(_t + " ", font=SANS_B(20)) + d.textlength(_l, font=SANS(20))
+    _ew.append(_w); _tot += _w
+_gap = (CW - _tot) / 6
+_tx = MX + _lab_w + _gap
+for (_t, _l), _w in zip(tl_entries, _ew):
+    d.text((_tx, tl_y+4), _t + " ", font=SANS_B(20), fill=NAVY)
+    _tw = d.textlength(_t + " ", font=SANS_B(20))
+    d.text((_tx + _tw, tl_y+4), _l, font=SANS(20), fill=NAVY)
+    _tx += _w + _gap
+d.line([MX, 262, W-MX, 262], fill=(158, 138, 108), width=2)
+LOG.append({"box": "timeline", "lines": 1, "last_bottom": 262,
+            "text": "SUNDAY IN UTC 08:00 Madrid polls open ~08:30 Russia claims 1,017 drones 19:00 Madrid polls close ~21:00 PP claims victory ~22:00 Sanchez concedes"})
+
+# ---- 4. Numbers strip y 266-366: big red numbers, 1-line captions ----
 nums = [
-    ("1,017", "drones Russia claims downed in one night"),
-    ("59", "killed in Myanmar air strikes in three days"),
-    ("110", "hurt in the Kunar school blast — 10 dead"),
-    ("350", "seats at stake in Spain — 176 to rule"),
-    ("49", "nautical miles off Burgos, Philippines"),
-    ("4–0", "Brentford at Old Trafford — first since 1937"),
+    ("1,017", "drones downed in one night"),
+    ("59", "killed in Myanmar raids, 3 days"),
+    ("110", "hurt in Kunar blast — 10 dead"),
+    ("350", "seats at stake — 176 to rule"),
+    ("49", "miles off Burgos, Philippines"),
+    ("4–0", "Brentford 4–0 at Old Trafford"),
 ]
 cellw = CW / 6
 for i, (n, cap) in enumerate(nums):
     x0 = MX + i*cellw
-    if i: d.line([x0, 246, x0, 342], fill=(165, 145, 115), width=2)
-    f = SANS_B(58)
-    d.text((x0 + (cellw - d.textlength(n, font=f))/2, 240), n, font=f, fill=NAVY3)
-    textbox(d, f"num{i+1}", cap, SANS(20), x0+12, 302, cellw-24, (72, 64, 52), lh=24, align="center", max_lines=2)
-d.line([MX, 352, W-MX, 352], fill=(158, 138, 108), width=2)
+    if i: d.line([x0, 272, x0, 356], fill=(165, 145, 115), width=2)
+    f = SANS_B(64)
+    d.text((x0 + (cellw - d.textlength(n, font=f))/2, 266), n, font=f, fill=BADGE)
+    textbox(d, f"num{i+1}", cap, SANS(19), x0+12, 336, cellw-24, (72, 64, 52), lh=24, align="center")
+d.line([MX, 366, W-MX, 366], fill=(158, 138, 108), width=2)
 
-# ---- 5. Region chips y 366-408 ----
+# ---- 5. Region chips y 378-413 ----
 chips = ["EUROPE 9","MIDDLE EAST 8","SE ASIA 4","E ASIA 4","S ASIA 2","N AMERICA 2","S AMERICA 1","OCEANIA 2"]
 cx = MX
 cf = SANS_B(21)
 for c in chips:
-    w, _ = pill(d, cx, 366, c, cf, NAVY)
+    w, _ = pill(d, cx, 378, c, cf, NAVY)
     cx += w + 12
 
 # ================= ILLUSTRATIONS =================
@@ -230,6 +257,23 @@ def ill1(x, y, w, h):
     d.rectangle([x, y+h-58, x+w, y+h], fill=(203, 170, 116))  # floor
     d.line([x, y+h-58, x+w, y+h-58], fill=(170, 138, 88), width=2)
     d.line([x, y+250, x+w, y+250], fill=(185, 152, 104), width=2)
+    # ---- hemicycle FIRST (behind everything): big dominant arcs, centre (350,290) ----
+    cxh, cyh = x+350, y+290
+    for r in (170, 200, 230):
+        d.arc([cxh-r, cyh-r, cxh+r, cyh+r], 180, 360, fill=(108, 92, 66), width=3)
+    for r in (170, 200, 230):
+        for ang in range(180, 361, 8):
+            rad = math.radians(ang)
+            px = cxh + r*math.cos(rad); py = cyh + r*math.sin(rad)
+            if ang < 240: col = (178, 16, 42)      # PP red, left
+            elif ang < 300: col = (130, 128, 122)  # others grey, centre
+            else: col = (40, 80, 160)              # PSOE blue, right
+            d.ellipse([px-5, py-5, px+5, py+5], fill=col, outline=(255,255,255), width=1)
+    # majority marker 176 at the apex of the outer arc
+    d.rounded_rectangle([x+372, y+50, x+428, y+74], radius=12, fill=GOLD)
+    f176 = SANS_B(20)
+    d.text((x+400-d.textlength("176", font=f176)/2, y+53), "176", font=f176, fill=NAVY)
+    d.line([x+400, y+74, x+400, y+100], fill=GOLD2, width=3)
     # results board left — unchanged text
     bw = 232
     d.rectangle([x+64, y+16, x+64+bw, y+112], fill=(255,255,255), outline=NAVY, width=3)
@@ -237,23 +281,6 @@ def ill1(x, y, w, h):
     d.text((x+74, y+44), "RESULTS — NOT POLLS", font=SANS_B(15), fill=CRIMSON)
     d.text((x+74, y+66), "PP 132 · PSOE 115", font=SANS_B(16), fill=NAVY)
     d.text((x+74, y+88), "VOX 52 · RIGHT 186", font=SANS_B(15), fill=NAVY)
-    # ---- hemicycle: concentric arcs of parliament seats, centre (400,205) ----
-    cxh, cyh = x+400, y+205
-    for r in (55, 82, 100):
-        d.arc([cxh-r, cyh-r, cxh+r, cyh+r], 180, 360, fill=(108, 92, 66), width=2)
-    for r in (55, 82, 100):
-        for ang in range(185, 356, 11):
-            rad = math.radians(ang)
-            px = cxh + r*math.cos(rad); py = cyh + r*math.sin(rad)
-            if ang < 245: col = (178, 16, 42)      # PP red, left
-            elif ang < 295: col = (130, 128, 122)  # others grey, centre
-            else: col = (40, 80, 160)              # PSOE blue, right
-            d.ellipse([px-4, py-3, px+4, py+3], fill=col, outline=(255,255,255), width=1)
-    # majority marker 176 above the hemicycle
-    d.rounded_rectangle([x+372, y+50, x+428, y+74], radius=12, fill=GOLD)
-    f176 = SANS_B(20)
-    d.text((x+400-d.textlength("176", font=f176)/2, y+53), "176", font=f176, fill=NAVY)
-    d.line([x+400, y+74, x+400, y+100], fill=GOLD2, width=3)
     # flag right (pole first, then stripes, then VOTING TODAY band)
     fx, fy = x+int(w*0.70), y+18
     fw = int(w*0.27)
@@ -610,12 +637,21 @@ def ill8(x, y, w, h):
     # second slim tower with spire + red beacon
     d.polygon([(x+612, y+h-30-140), (x+622, y+h-30-175), (x+632, y+h-30-140)], fill=(32, 50, 104))
     d.ellipse([x+618, y+h-30-182, x+626, y+h-30-174], fill=(255, 48, 48))
-    # Taipei 101-like tower centre-right with lit tiers
-    tx = x+w//2
-    d.polygon([(tx-28, y+h-30), (tx-18, y+18), (tx+18, y+18), (tx+28, y+h-30)], fill=(32, 50, 104))
-    for k in range(5):
-        d.rectangle([tx-20, y+30+k*22, tx+20, y+36+k*22], fill=(255, 190, 60))
-    d.ellipse([tx-4, y+10, tx+4, y+18], fill=(255, 48, 48))
+    # Taipei 101: 8 stacked bamboo tiers, centre tx, base y+250, spire to y+12
+    tx = x+350
+    segs = [(224, 250, 64, 68), (198, 224, 61, 65), (172, 198, 58, 62),
+            (146, 172, 55, 59), (120, 146, 52, 56), (94, 120, 49, 53),
+            (68, 94, 46, 50), (42, 68, 43, 47)]
+    for (yt, yb, wb, wt) in segs:
+        d.polygon([(tx-wb/2, y+yb), (tx+wb/2, y+yb), (tx+wt/2, y+yt), (tx-wt/2, y+yt)],
+                  fill=(32, 50, 104), outline=(10, 14, 40), width=2)
+        d.line([tx-wt/2-2, y+yt, tx+wt/2+2, y+yt], fill=(255, 190, 60), width=2)
+        ym = (yt + yb)//2
+        for wx in (-12, 0, 12):
+            if abs(wx) < wt/2 - 6:
+                d.rectangle([tx+wx-3, y+ym-4, tx+wx+3, y+ym+4], fill=(255, 190, 60))
+    d.polygon([(tx-5, y+42), (tx+5, y+42), (tx, y+12)], fill=(32, 50, 104), outline=(10, 14, 40), width=2)
+    d.ellipse([tx-4, y+4, tx+4, y+12], fill=(255, 48, 48))
     # board — unchanged
     d.rectangle([x+70, y+16, x+314, y+56], fill=(15,15,20), outline=(255, 190, 40), width=3)
     d.text((x+82, y+24), "TAIPEI  53.7 – 45.7", font=SANS_B(20), fill=(255, 190, 40))
@@ -741,14 +777,14 @@ def card(s, x, y, w, ill_h, head_size, deck_size, kicker_size=21):
     textbox(d, f"s{n}-src", src, SANS(17), x+10, ty+4, w-20, GREY, lh=22)
     return ty
 
-# ---- 6. Lead zone y 424-1010 ----
+# ---- 6. Lead zone y 424-1024 ----
 LY = 424
 # story 1 wide left
 s1w = 1210
-d.rectangle([MX, LY, MX+s1w, LY+606], outline=(165, 145, 115), width=2)
-draw_ill(1, MX+2, LY+2, s1w-4, 288)
-badge_pill(d, MX+2, LY+2, s1w-4, 288, 1, "OFFICIAL")
-ty = LY + 300
+d.rectangle([MX, LY, MX+s1w, LY+600], outline=(165, 145, 115), width=2)
+draw_ill(1, MX+2, LY+2, s1w-4, 282)
+badge_pill(d, MX+2, LY+2, s1w-4, 282, 1, "OFFICIAL")
+ty = LY + 294
 ty = textbox(d, "s1-kicker", "MADRID — ELECTION", SANS_B(24), MX+12, ty, s1w-24, CRIMSON, lh=30)
 ty = textbox(d, "s1-head", STORIES[0][2], SERIF_B(58), MX+12, ty+4, s1w-24, NAVY2, lh=64)
 ty = textbox(d, "s1-deck", STORIES[0][3], SERIF(27), MX+12, ty+4, s1w-24, (48, 44, 38), lh=34)
@@ -770,22 +806,29 @@ for idx, (sy, sh) in enumerate([(LY, 298), (LY+308, 278)]):
     ty2 = textbox(d, f"s{n}-deck", deck, SERIF(20), rx+10, ty2+2, rw-20, (48, 44, 38), lh=25)
     textbox(d, f"s{n}-src", src, SANS(16), rx+10, ty2+3, rw-20, GREY, lh=20)
 
-# ---- 7. Grid 4-9 y 1030-1680 ----
+# ---- 7. Grid 4-9 y 1030-1664: solid category bar + 128px illustration ----
 GY = 1030
 gw = (CW - 48) // 3
+BAR = {4: ("DISASTER", CRIMSON), 5: ("MARITIME", (30, 90, 150)),
+       6: ("FOOTBALL", (34, 138, 58)), 7: ("PROTESTS", (200, 110, 30)),
+       8: ("ELECTION", NAVY), 9: ("EARTHQUAKE", (96, 70, 130))}
 for r in range(2):
     for c in range(3):
         s = STORIES[3 + r*3 + c]
-        gx = MX + c*(gw+24); gy = GY + r*325
-        # card height fixed 315
-        d.rectangle([gx, gy, gx+gw, gy+315], outline=(165, 145, 115), width=2)
+        gx = MX + c*(gw+24); gy = GY + r*322
+        # card height fixed 312
+        d.rectangle([gx, gy, gx+gw, gy+312], outline=(165, 145, 115), width=2)
         n, kick, head, deck, why, src, status = s
-        draw_ill(n, gx+2, gy+2, gw-4, 140)
-        badge_pill(d, gx+2, gy+2, gw-4, 140, n, status)
-        ty3 = gy + 150
+        # solid category bar, 22px, inside the border
+        blab, bcol = BAR[n]
+        d.rectangle([gx+2, gy+2, gx+gw-2, gy+24], fill=bcol)
+        d.text((gx+12, gy+7), blab, font=SANS_B(15), fill=(255, 255, 255))
+        draw_ill(n, gx+2, gy+24, gw-4, 128)
+        badge_pill(d, gx+2, gy+24, gw-4, 128, n, status)
+        ty3 = gy + 158
         ty3 = textbox(d, f"s{n}-kicker", kick, SANS_B(18), gx+10, ty3, gw-20, CRIMSON, lh=23)
-        ty3 = textbox(d, f"s{n}-head", head, SERIF_B(26), gx+10, ty3+2, gw-20, NAVY2, lh=31)
-        ty3 = textbox(d, f"s{n}-deck", deck, SERIF(18), gx+10, ty3+2, gw-20, (48, 44, 38), lh=22)
+        ty3 = textbox(d, f"s{n}-head", head, SERIF_B(26), gx+10, ty3+2, gw-20, NAVY2, lh=30)
+        ty3 = textbox(d, f"s{n}-deck", deck, SERIF(18), gx+10, ty3+2, gw-20, (48, 44, 38), lh=20)
         textbox(d, f"s{n}-src", src, SANS(15), gx+10, ty3+2, gw-20, GREY, lh=19)
 
 # ---- 8. Also-on + map/datecheck y 1695-1980 ----
