@@ -325,7 +325,7 @@ def ill8(x, y, w, h):
         d.rectangle([tx-20, y+30+k*22, tx+20, y+36+k*22], fill=(255,200,90))
     # board
     d.rectangle([x+70, y+16, x+314, y+56], fill=(15,15,20), outline=(255,200,60), width=3)
-    d.text((x+82, y+24), "TAIPEI  53.8 – 45.6", font=SANS_B(20), fill=(255,200,60))
+    d.text((x+82, y+24), "TAIPEI  53.7 – 45.7", font=SANS_B(20), fill=(255,200,60))
     # street + people silhouettes
     d.rectangle([x, y+h-30, x+w, y+h], fill=(20,25,55))
     for j in range(6):
@@ -464,7 +464,7 @@ also = [
     (20, "Moe Bye — rescuers search the wedding ruins (AFP)"),
     (21, "Mrauk-U — nine killed at a market in Rakhine (AFP)"),
     (22, "Madrid — polls close 20:00 CET; count tonight (Reuters)"),
-    (23, "Taipei — KMT holds capital, Chiang 53.8–45.6 (Reuters)"),
+    (23, "Taipei — KMT holds capital, Chiang 53.7–45.7 (Reuters)"),
     (24, "Tirana — students call day two of protests (Reuters)"),
     (25, "Kyiv — Zelensky: 1,960+ drones, 1,600+ bombs in a week (AP)"),
     (26, "Beijing — China insists on reunification after DPP gains (BBC)"),
@@ -518,8 +518,15 @@ for gx in range(mx0+6, mx0+mw-4, 8):
         if any(inside(lon, lat, c) for c in conts):
             d.ellipse([gx-2, gy-2, gx+2, gy+2], fill=(150,170,140))
 cities = [("Madrid",-3.7,40.4,1),("Shan",98,21,2),("Kyiv",30.5,50.4,3),("Kunar",71,34.8,4),("Ilocos",120.5,18.2,5),("Manchester",-2.2,53.5,6),("Tirana",19.8,41.3,7),("Taipei",121.5,25,8),("Kamchatka",158,53,9)]
+# nudge overlapping pins apart: Madrid/Manchester (~9px), Tirana/Kyiv (~18px) and
+# Ilocos/Taipei (~5px) sit closer than the 22px pin diameter, so pins 1 and 5
+# were hidden behind 6 and 8 and 3/7 touched. Schematic map: small displacement
+# keeps all 9 pins distinctly visible. Verified pairwise distances after nudge
+# are all >= 29px (1-6 30.8, 3-7 37.2, 5-8 34.3, nearest neighbour 5-2 29.5).
+PIN_OFF = {1:(-8,8), 3:(8,-6), 5:(-10,14), 6:(8,-8), 7:(-8,6), 8:(10,-8)}
 for name, lon, lat, n in cities:
-    px = mx0 + (lon+180)/360*mw; py = my0 + (90-lat)/180*mh
+    dx, dy = PIN_OFF.get(n, (0,0))
+    px = mx0 + (lon+180)/360*mw + dx; py = my0 + (90-lat)/180*mh + dy
     d.ellipse([px-11, py-11, px+11, py+11], fill=BADGE, outline=(255,255,255), width=2)
     f = SANS_B(15)
     d.text((px-d.textlength(str(n), font=f)/2, py-8), str(n), font=f, fill=(255,255,255))
