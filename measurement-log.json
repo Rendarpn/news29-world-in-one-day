@@ -278,160 +278,118 @@
   {
     "box": "also10",
     "lines": 2,
-    "last_bottom": 1783,
+    "last_bottom": 1791,
     "text": "10  Jerusalem \u2014 Netanyahu offers Eisenkot first term (BBC)"
   },
   {
     "box": "also11",
     "lines": 2,
-    "last_bottom": 1825,
+    "last_bottom": 1854,
     "text": "11  Gaza \u2014 Israeli strike kills two MSF aid workers (Reuters)"
   },
   {
     "box": "also12",
     "lines": 2,
-    "last_bottom": 1867,
+    "last_bottom": 1917,
     "text": "12  Los Angeles \u2014 M5.0 quake off Manhattan Beach (AP)"
   },
   {
     "box": "also13",
     "lines": 2,
-    "last_bottom": 1909,
-    "text": "13  Lusail \u2014 Antonelli wins Qatar GP, 10th win (Reuters)"
+    "last_bottom": 1980,
+    "text": "13  Riyadh \u2014 coalition strikes 19 Houthi targets (AP)"
+  },
+  {
+    "box": "also-col0",
+    "lines": 4,
+    "last_bottom": 1995
   },
   {
     "box": "also14",
     "lines": 2,
-    "last_bottom": 1951,
-    "text": "14  Riyadh \u2014 coalition strikes 19 Houthi targets (AP)"
+    "last_bottom": 1791,
+    "text": "14  Islamabad \u2014 Pakistan sends troops to Saudi Arabia (AP)"
   },
   {
     "box": "also15",
     "lines": 2,
-    "last_bottom": 1993,
-    "text": "15  Islamabad \u2014 Pakistan sends troops to Saudi Arabia (AP)"
-  },
-  {
-    "box": "also-col0",
-    "lines": 6,
-    "last_bottom": 1995
+    "last_bottom": 1854,
+    "text": "15  Gulf of Oman \u2014 US disables ship breaching Iran blockade (AP)"
   },
   {
     "box": "also16",
     "lines": 2,
-    "last_bottom": 1783,
-    "text": "16  Gulf of Oman \u2014 US disables ship breaching Iran blockade (AP)"
+    "last_bottom": 1917,
+    "text": "16  Melbourne \u2014 Wilson sworn in as first female premier (10 News)"
   },
   {
     "box": "also17",
     "lines": 2,
-    "last_bottom": 1825,
-    "text": "17  Bern \u2014 Switzerland votes to ease arms export rules (Globe Recap)"
+    "last_bottom": 1980,
+    "text": "17  Madrid \u2014 polls close 20:00 CET; count tonight (Reuters)"
+  },
+  {
+    "box": "also-col1",
+    "lines": 4,
+    "last_bottom": 1995
   },
   {
     "box": "also18",
     "lines": 2,
-    "last_bottom": 1867,
-    "text": "18  Melbourne \u2014 Wilson sworn in as first female premier (10 News)"
+    "last_bottom": 1791,
+    "text": "18  Taipei \u2014 KMT holds capital, Chiang 53.7\u201345.7 (Reuters)"
   },
   {
     "box": "also19",
     "lines": 2,
-    "last_bottom": 1909,
-    "text": "19  Wellington \u2014 Tall Blacks qualify for 2027 World Cup (NZ Herald)"
+    "last_bottom": 1854,
+    "text": "19  Tirana \u2014 students call day two of protests (Reuters)"
   },
   {
     "box": "also20",
     "lines": 2,
-    "last_bottom": 1951,
-    "text": "20  Moe Bye \u2014 rescuers search the wedding ruins (AFP)"
+    "last_bottom": 1917,
+    "text": "20  Kyiv \u2014 Zelensky: 1,960+ drones, 1,600+ bombs (AP)"
   },
   {
     "box": "also21",
     "lines": 2,
-    "last_bottom": 1993,
-    "text": "21  Mrauk-U \u2014 nine killed at a market in Rakhine (AFP)"
+    "last_bottom": 1980,
+    "text": "21  Beijing \u2014 China insists on reunification (BBC)"
   },
   {
-    "box": "also-col1",
-    "lines": 6,
+    "box": "also-col2",
+    "lines": 4,
     "last_bottom": 1995
   },
   {
     "box": "also22",
     "lines": 2,
-    "last_bottom": 1783,
-    "text": "22  Madrid \u2014 polls close 20:00 CET; count tonight (Reuters)"
+    "last_bottom": 1791,
+    "text": "22  Tehran \u2014 Iran 'used Starlink' for drones (Washington Post)"
   },
   {
     "box": "also23",
     "lines": 2,
-    "last_bottom": 1825,
-    "text": "23  Taipei \u2014 KMT holds capital, Chiang 53.7\u201345.7 (Reuters)"
+    "last_bottom": 1854,
+    "text": "23  Tbilisi \u2014 tens of thousands rally for the EU (AFP)"
   },
   {
     "box": "also24",
     "lines": 2,
-    "last_bottom": 1867,
-    "text": "24  Tirana \u2014 students call day two of protests (Reuters)"
+    "last_bottom": 1917,
+    "text": "24  West Bank \u2014 Israeli forces fatally shoot a Palestinian (AP)"
   },
   {
     "box": "also25",
     "lines": 2,
-    "last_bottom": 1909,
-    "text": "25  Kyiv \u2014 Zelensky: 1,960+ drones, 1,600+ bombs in a week (AP)"
-  },
-  {
-    "box": "also26",
-    "lines": 2,
-    "last_bottom": 1951,
-    "text": "26  Beijing \u2014 China insists on reunification after DPP gains (BBC)"
-  },
-  {
-    "box": "also27",
-    "lines": 2,
-    "last_bottom": 1993,
-    "text": "27  Tehran \u2014 Iran 'used Starlink' for drone control (Washington Post)"
-  },
-  {
-    "box": "also-col2",
-    "lines": 6,
-    "last_bottom": 1995
-  },
-  {
-    "box": "also28",
-    "lines": 2,
-    "last_bottom": 1783,
-    "text": "28  Montevideo \u2014 Palmeiras lift a 4th Libertadores (Reuters)"
-  },
-  {
-    "box": "also29",
-    "lines": 2,
-    "last_bottom": 1825,
-    "text": "29  Tbilisi \u2014 tens of thousands rally for the EU (AFP)"
-  },
-  {
-    "box": "also30",
-    "lines": 2,
-    "last_bottom": 1867,
-    "text": "30  West Bank \u2014 Israeli forces fatally shoot a Palestinian (AP)"
-  },
-  {
-    "box": "also31",
-    "lines": 2,
-    "last_bottom": 1909,
-    "text": "31  Gaza \u2014 Hamas says strike targeted al-Hayya son (AP)"
-  },
-  {
-    "box": "also32",
-    "lines": 2,
-    "last_bottom": 1951,
-    "text": "32  California \u2014 Mike Love, Beach Boys co-founder, dies at 85 (Zark)"
+    "last_bottom": 1980,
+    "text": "25  Gaza \u2014 Hamas says strike targeted al-Hayya son (AP)"
   },
   {
     "box": "also-col3",
-    "lines": 5,
-    "last_bottom": 1953
+    "lines": 4,
+    "last_bottom": 1995
   },
   {
     "box": "map-cities",

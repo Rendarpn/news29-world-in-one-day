@@ -188,7 +188,7 @@ CW = W - 2*MX  # 1992
 # ---- 1. Top bar ----
 d.rectangle([0, 0, W, 40], fill=NAVY)
 d.text((MX, 8), "THE WORLD IN ONE DAY", font=SANS_B(24), fill=(255,255,255))
-rt = "32 STORIES  ·  8 REGIONS  ·  ALL FROM SUNDAY 29 NOVEMBER 2026"
+rt = "25 STORIES  ·  7 REGIONS  ·  ALL FROM SUNDAY 29 NOVEMBER 2026"
 d.text((W - MX - d.textlength(rt, font=SANS_B(22)), 9), rt, font=SANS_B(22), fill=GOLD)
 
 # ---- 2. Masthead ----
@@ -244,7 +244,7 @@ for i, (n, cap) in enumerate(nums):
 d.line([MX, 366, W-MX, 366], fill=(158, 138, 108), width=2)
 
 # ---- 5. Region chips y 378-413 ----
-chips = ["EUROPE 9","MIDDLE EAST 8","SE ASIA 4","E ASIA 4","S ASIA 2","N AMERICA 2","S AMERICA 1","OCEANIA 2"]
+chips = ["EUROPE 8","MIDDLE EAST 7","SE ASIA 2","E ASIA 4","S ASIA 2","N AMERICA 1","OCEANIA 1"]
 cx = MX
 cf = SANS_B(21)
 for c in chips:
@@ -839,28 +839,21 @@ also = [
     (10, "Jerusalem — Netanyahu offers Eisenkot first term (BBC)"),
     (11, "Gaza — Israeli strike kills two MSF aid workers (Reuters)"),
     (12, "Los Angeles — M5.0 quake off Manhattan Beach (AP)"),
-    (13, "Lusail — Antonelli wins Qatar GP, 10th win (Reuters)"),
-    (14, "Riyadh — coalition strikes 19 Houthi targets (AP)"),
-    (15, "Islamabad — Pakistan sends troops to Saudi Arabia (AP)"),
-    (16, "Gulf of Oman — US disables ship breaching Iran blockade (AP)"),
-    (17, "Bern — Switzerland votes to ease arms export rules (Globe Recap)"),
-    (18, "Melbourne — Wilson sworn in as first female premier (10 News)"),
-    (19, "Wellington — Tall Blacks qualify for 2027 World Cup (NZ Herald)"),
-    (20, "Moe Bye — rescuers search the wedding ruins (AFP)"),
-    (21, "Mrauk-U — nine killed at a market in Rakhine (AFP)"),
-    (22, "Madrid — polls close 20:00 CET; count tonight (Reuters)"),
-    (23, "Taipei — KMT holds capital, Chiang 53.7–45.7 (Reuters)"),
-    (24, "Tirana — students call day two of protests (Reuters)"),
-    (25, "Kyiv — Zelensky: 1,960+ drones, 1,600+ bombs in a week (AP)"),
-    (26, "Beijing — China insists on reunification after DPP gains (BBC)"),
-    (27, "Tehran — Iran 'used Starlink' for drone control (Washington Post)"),
-    (28, "Montevideo — Palmeiras lift a 4th Libertadores (Reuters)"),
-    (29, "Tbilisi — tens of thousands rally for the EU (AFP)"),
-    (30, "West Bank — Israeli forces fatally shoot a Palestinian (AP)"),
-    (31, "Gaza — Hamas says strike targeted al-Hayya son (AP)"),
-    (32, "California — Mike Love, Beach Boys co-founder, dies at 85 (Zark)"),
+    (13, "Riyadh — coalition strikes 19 Houthi targets (AP)"),
+    (14, "Islamabad — Pakistan sends troops to Saudi Arabia (AP)"),
+    (15, "Gulf of Oman — US disables ship breaching Iran blockade (AP)"),
+    (16, "Melbourne — Wilson sworn in as first female premier (10 News)"),
+    (17, "Madrid — polls close 20:00 CET; count tonight (Reuters)"),
+    (18, "Taipei — KMT holds capital, Chiang 53.7–45.7 (Reuters)"),
+    (19, "Tirana — students call day two of protests (Reuters)"),
+    (20, "Kyiv — Zelensky: 1,960+ drones, 1,600+ bombs (AP)"),
+    (21, "Beijing — China insists on reunification (BBC)"),
+    (22, "Tehran — Iran 'used Starlink' for drones (Washington Post)"),
+    (23, "Tbilisi — tens of thousands rally for the EU (AFP)"),
+    (24, "West Bank — Israeli forces fatally shoot a Palestinian (AP)"),
+    (25, "Gaza — Hamas says strike targeted al-Hayya son (AP)"),
 ]
-cols = [also[0:6], also[6:12], also[12:18], also[18:23]]
+cols = [also[0:4], also[4:8], also[8:12], also[12:16]]
 colw = 1420 // 4
 # REV4: place-name category colours (winner pattern 20 Nov #1) — no NAVY here,
 # navy at 17px reads as black on the honey cream.
@@ -870,19 +863,17 @@ TEAL = (0, 90, 90)
 SLATE_PURPLE = (70, 45, 110)
 ORANGE = (170, 80, 10)
 BRONZE_DARK = (120, 80, 10)  # REV6: dark bronze for place name #32 only; GOLD2 global untouched
-CATCOL = {10: BLUE, 11: CRIMSON, 12: SLATE_PURPLE, 13: GREEN, 14: CRIMSON,
-          15: CRIMSON, 16: TEAL, 17: BLUE, 18: BLUE, 19: GREEN, 20: CRIMSON,
-          21: CRIMSON, 22: BLUE, 23: BLUE, 24: ORANGE, 25: CRIMSON, 26: BLUE,
-          27: CRIMSON, 28: GREEN, 29: ORANGE, 30: CRIMSON, 31: CRIMSON,
-          32: BRONZE_DARK}
+CATCOL = {10: BLUE, 11: CRIMSON, 12: SLATE_PURPLE, 13: CRIMSON, 14: CRIMSON,
+          15: TEAL, 16: BLUE, 17: BLUE, 18: BLUE, 19: ORANGE, 20: CRIMSON,
+          21: BLUE, 22: CRIMSON, 23: ORANGE, 24: CRIMSON, 25: CRIMSON}
 for ci, col in enumerate(cols):
     cx0 = MX + ci*colw
     yy = AY + 48
     for n, t in col:
         # number red bold + text wrapped 2 lines
-        textbox(d, f"also{n}", f"{n}  {t}", SANS(17), cx0, yy, colw-14, (44, 38, 30), lh=20, max_lines=2)
+        textbox(d, f"also{n}", f"{n}  {t}", SANS(20), cx0, yy, colw-14, (44, 38, 30), lh=24, max_lines=2)
         # recolour number: draw red number over start
-        d.text((cx0, yy), str(n), font=SANS_B(17), fill=CRIMSON)
+        d.text((cx0, yy), str(n), font=SANS_B(20), fill=CRIMSON)
         # recolour place name: bold is wider than regular, so overdrawing the
         # dark glyphs leaves ghost strokes — erase the regular glyphs first
         # (cream rect over the place span only), then draw bold coloured name
@@ -891,11 +882,11 @@ for ci, col in enumerate(cols):
         # (as first tried) lands the bold name ~5px too far right and leaves
         # the regular first-letter stem visible as a dark sliver.
         place = t.split(" — ")[0]
-        x_place = cx0 + d.textlength(f"{n} ", font=SANS(17))
-        pw = d.textlength(place, font=SANS(17))
-        d.rectangle([x_place - 1, yy - 2, x_place + pw + 1, yy + 20], fill=CREAM)
-        d.text((x_place, yy), place, font=SANS_B(17), fill=CATCOL[n])
-        yy += 42
+        x_place = cx0 + d.textlength(f"{n} ", font=SANS(20))
+        pw = d.textlength(place, font=SANS(20))
+        d.rectangle([x_place - 1, yy - 2, x_place + pw + 1, yy + 23], fill=CREAM)
+        d.text((x_place, yy), place, font=SANS_B(20), fill=CATCOL[n])
+        yy += 63
     LOG.append({"box": f"also-col{ci}", "lines": len(col), "last_bottom": yy})
 
 # Map + DATE CHECK right column

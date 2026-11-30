@@ -1,7 +1,7 @@
 # NEWS-29 — The World in One Day
 
-One image summing up Sunday 29 November 2026's world news: 32 stories,
-8 regions, 6 key numbers, 9 illustrated leads, a dotted world map with
+One image summing up Sunday 29 November 2026's world news: 25 stories,
+7 regions, 6 key numbers, 9 illustrated leads, a dotted world map with
 numbered pins, and a DATE CHECK box. Entry for the make.fun competition
 [news-image-20261129](https://make.fun/bounty/news-image-20261129).
 
