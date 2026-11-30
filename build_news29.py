@@ -4,18 +4,18 @@ import json, os, textwrap
 from PIL import Image, ImageDraw, ImageFont
 
 W = H = 2048
-CREAM = (245, 241, 230)
-CREAM2 = (251, 248, 240)
-NAVY = (22, 40, 64)
-NAVY2 = (14, 41, 70)
-NAVY3 = (36, 43, 69)
-CRIMSON = (164, 42, 55)
-BADGE = (186, 27, 49)
-GOLD = (224, 183, 104)
-GOLD2 = (172, 140, 53)
-GREY = (90, 88, 80)
+CREAM = (236, 221, 192)
+CREAM2 = (247, 238, 216)
+NAVY = (16, 32, 56)
+NAVY2 = (10, 34, 64)
+NAVY3 = (28, 36, 64)
+CRIMSON = (158, 26, 46)
+BADGE = (178, 16, 42)
+GOLD = (214, 158, 58)
+GOLD2 = (150, 108, 28)
+GREY = (84, 78, 66)
 DARK = (30, 32, 50)
-CLAIM = (122, 52, 40)
+CLAIM = (116, 44, 34)
 
 FD = "/usr/share/fonts/truetype/dejavu/"
 def F(name, size):
@@ -90,11 +90,11 @@ def person(d, cx, cy, s, shirt, pants=(40,40,50), skin=(232,190,150), hair=(50,4
         d.ellipse([cx-0.30*s, cy-1.45*s, cx+0.30*s, cy-0.92*s], fill=skin)
         d.ellipse([cx-0.12*s, cy-1.92*s, cx+0.12*s, cy-1.62*s], fill=hair)
     elif hair_style == "cap":
-        d.ellipse([cx-0.32*s, cy-1.66*s, cx+0.32*s, cy-1.18*s], fill=(200,40,40))
+        d.ellipse([cx-0.32*s, cy-1.66*s, cx+0.32*s, cy-1.18*s], fill=(192, 30, 32))
         d.ellipse([cx-0.30*s, cy-1.45*s, cx+0.30*s, cy-0.92*s], fill=skin)
-        d.rectangle([cx-0.32*s, cy-1.28*s, cx+0.32*s, cy-1.16*s], fill=(200,40,40))
+        d.rectangle([cx-0.32*s, cy-1.28*s, cx+0.32*s, cy-1.16*s], fill=(192, 30, 32))
     elif hair_style == "grey":
-        d.ellipse([cx-0.32*s, cy-1.68*s, cx+0.32*s, cy-1.12*s], fill=(200,200,200))
+        d.ellipse([cx-0.32*s, cy-1.68*s, cx+0.32*s, cy-1.12*s], fill=(190, 190, 190))
         d.ellipse([cx-0.30*s, cy-1.45*s, cx+0.30*s, cy-0.92*s], fill=skin)
     else:  # short
         d.ellipse([cx-0.32*s, cy-1.68*s, cx+0.32*s, cy-1.12*s], fill=hair)
@@ -140,10 +140,10 @@ def person(d, cx, cy, s, shirt, pants=(40,40,50), skin=(232,190,150), hair=(50,4
         d.rectangle([cx+0.03*s, cy+0.86*s, cx+0.46*s, cy+1.0*s], fill=(25,25,25))
 
 def tree(d, x, y, s):
-    d.rectangle([x-0.12*s, y, x+0.12*s, y+0.5*s], fill=(110,80,50))
-    d.polygon([(x, y-2.6*s), (x-0.95*s, y-0.7*s), (x+0.95*s, y-0.7*s)], fill=(36,95,60))
-    d.polygon([(x, y-2.0*s), (x-0.8*s, y-0.1*s), (x+0.8*s, y-0.1*s)], fill=(46,110,70))
-    d.polygon([(x, y-1.4*s), (x-0.65*s, y+0.3*s), (x+0.65*s, y+0.3*s)], fill=(58,130,82))
+    d.rectangle([x-0.12*s, y, x+0.12*s, y+0.5*s], fill=(100, 70, 44))
+    d.polygon([(x, y-2.6*s), (x-0.95*s, y-0.7*s), (x+0.95*s, y-0.7*s)], fill=(28, 88, 54))
+    d.polygon([(x, y-2.0*s), (x-0.8*s, y-0.1*s), (x+0.8*s, y-0.1*s)], fill=(38, 104, 64))
+    d.polygon([(x, y-1.4*s), (x-0.65*s, y+0.3*s), (x+0.65*s, y+0.3*s)], fill=(48, 122, 76))
 
 def car(d, x, y, w, h, body, lightbar=False):
     # side-view car/van: x,y top-left of bounding box
@@ -152,24 +152,24 @@ def car(d, x, y, w, h, body, lightbar=False):
               fill=body, outline=(20,20,30), width=2)
     # cabin windows
     d.polygon([(x+w*0.32, y+h*0.24), (x+w*0.44, y+h*0.24), (x+w*0.44, y+h*0.50), (x+w*0.30, y+h*0.50)],
-              fill=(180,215,235), outline=(20,20,30), width=2)
+              fill=(160, 200, 224), outline=(20,20,30), width=2)
     d.polygon([(x+w*0.48, y+h*0.24), (x+w*0.64, y+h*0.24), (x+w*0.66, y+h*0.50), (x+w*0.48, y+h*0.50)],
-              fill=(180,215,235), outline=(20,20,30), width=2)
+              fill=(160, 200, 224), outline=(20,20,30), width=2)
     # door line + handle
     d.line([x+w*0.46, y+h*0.52, x+w*0.46, y+h*0.76], fill=(20,20,30), width=2)
-    d.rectangle([x+w*0.52, y+h*0.58, x+w*0.60, y+h*0.62], fill=(200,200,200))
+    d.rectangle([x+w*0.52, y+h*0.58, x+w*0.60, y+h*0.62], fill=(190, 190, 190))
     # grille + headlight + taillight
     for gy in range(3):
-        d.line([x+w*0.86, y+h*0.56+gy*4, x+w*0.97, y+h*0.56+gy*4], fill=(200,200,200), width=2)
-    d.ellipse([x+w*0.93, y+h*0.52, x+w*0.99, y+h*0.60], fill=(255,230,120))
-    d.ellipse([x+w*0.01, y+h*0.52, x+w*0.06, y+h*0.60], fill=(200,40,40))
+        d.line([x+w*0.86, y+h*0.56+gy*4, x+w*0.97, y+h*0.56+gy*4], fill=(190, 190, 190), width=2)
+    d.ellipse([x+w*0.93, y+h*0.52, x+w*0.99, y+h*0.60], fill=(255, 220, 90))
+    d.ellipse([x+w*0.01, y+h*0.52, x+w*0.06, y+h*0.60], fill=(192, 30, 32))
     # wheels + hubs
     for wx in (x+w*0.22, x+w*0.76):
         d.ellipse([wx-11, y+h*0.68, wx+11, y+h*0.92], fill=(15,15,15), outline=(0,0,0), width=2)
-        d.ellipse([wx-5, y+h*0.74, wx+5, y+h*0.86], fill=(180,180,180))
+        d.ellipse([wx-5, y+h*0.74, wx+5, y+h*0.86], fill=(168, 168, 168))
     if lightbar:
-        d.rectangle([x+w*0.40, y+h*0.04, x+w*0.60, y+h*0.18], fill=(200,30,30))
-        d.rectangle([x+w*0.40, y+h*0.04, x+w*0.50, y+h*0.18], fill=(30,60,200))
+        d.rectangle([x+w*0.40, y+h*0.04, x+w*0.60, y+h*0.18], fill=(192, 24, 24))
+        d.rectangle([x+w*0.40, y+h*0.04, x+w*0.50, y+h*0.18], fill=(24, 52, 192))
 
 def winrow(d, x, y, n, ww, wh, gap, frame=(255,255,255), glass=(70,110,150)):
     for i in range(n):
@@ -196,7 +196,7 @@ textbox(d, "masthead", "Sunday 29 November 2026", SERIF_B(112), MX, 48, CW, NAVY
 # ---- 3. Deck ----
 textbox(d, "deck", "Spain's right wins — Sánchez concedes after eight years  ·  a wedding bombed in Myanmar  ·  1,017 drones over Russia",
         SERIF_BI(28), MX+40, 178, CW-80, CRIMSON, lh=36, align="center")
-d.line([MX, 228, W-MX, 228], fill=(180,170,150), width=2)
+d.line([MX, 228, W-MX, 228], fill=(158, 138, 108), width=2)
 
 # ---- 4. Numbers strip y 238-350 ----
 nums = [
@@ -210,11 +210,11 @@ nums = [
 cellw = CW / 6
 for i, (n, cap) in enumerate(nums):
     x0 = MX + i*cellw
-    if i: d.line([x0, 246, x0, 342], fill=(190,180,160), width=2)
+    if i: d.line([x0, 246, x0, 342], fill=(165, 145, 115), width=2)
     f = SANS_B(58)
     d.text((x0 + (cellw - d.textlength(n, font=f))/2, 240), n, font=f, fill=NAVY3)
-    textbox(d, f"num{i+1}", cap, SANS(20), x0+12, 302, cellw-24, (70,70,70), lh=24, align="center", max_lines=2)
-d.line([MX, 352, W-MX, 352], fill=(180,170,150), width=2)
+    textbox(d, f"num{i+1}", cap, SANS(20), x0+12, 302, cellw-24, (72, 64, 52), lh=24, align="center", max_lines=2)
+d.line([MX, 352, W-MX, 352], fill=(158, 138, 108), width=2)
 
 # ---- 5. Region chips y 366-408 ----
 chips = ["EUROPE 9","MIDDLE EAST 8","SE ASIA 4","E ASIA 4","S ASIA 2","N AMERICA 2","S AMERICA 1","OCEANIA 2"]
@@ -226,10 +226,10 @@ for c in chips:
 
 # ================= ILLUSTRATIONS =================
 def ill1(x, y, w, h):
-    d.rectangle([x, y, x+w, y+h], fill=(243, 232, 205))
-    d.rectangle([x, y+h-58, x+w, y+h], fill=(222, 200, 160))  # floor
-    d.line([x, y+h-58, x+w, y+h-58], fill=(190, 165, 120), width=2)
-    d.line([x, y+250, x+w, y+250], fill=(205, 180, 140), width=2)
+    d.rectangle([x, y, x+w, y+h], fill=(230, 201, 152))
+    d.rectangle([x, y+h-58, x+w, y+h], fill=(203, 170, 116))  # floor
+    d.line([x, y+h-58, x+w, y+h-58], fill=(170, 138, 88), width=2)
+    d.line([x, y+250, x+w, y+250], fill=(185, 152, 104), width=2)
     # results board left — unchanged text
     bw = 232
     d.rectangle([x+64, y+16, x+64+bw, y+112], fill=(255,255,255), outline=NAVY, width=3)
@@ -240,12 +240,12 @@ def ill1(x, y, w, h):
     # ---- hemicycle: concentric arcs of parliament seats, centre (400,205) ----
     cxh, cyh = x+400, y+205
     for r in (55, 82, 100):
-        d.arc([cxh-r, cyh-r, cxh+r, cyh+r], 180, 360, fill=(120,105,80), width=2)
+        d.arc([cxh-r, cyh-r, cxh+r, cyh+r], 180, 360, fill=(108, 92, 66), width=2)
     for r in (55, 82, 100):
         for ang in range(185, 356, 11):
             rad = math.radians(ang)
             px = cxh + r*math.cos(rad); py = cyh + r*math.sin(rad)
-            if ang < 245: col = (186, 27, 49)      # PP red, left
+            if ang < 245: col = (178, 16, 42)      # PP red, left
             elif ang < 295: col = (130, 128, 122)  # others grey, centre
             else: col = (40, 80, 160)              # PSOE blue, right
             d.ellipse([px-4, py-3, px+4, py+3], fill=col, outline=(255,255,255), width=1)
@@ -265,75 +265,75 @@ def ill1(x, y, w, h):
     d.rectangle([fx, fy+96, fx+fw, fy+124], fill=NAVY)
     d.text((fx+18, fy+101), "VOTING TODAY", font=SANS_B(19), fill=(255,255,255))
     # main voter centre: crimson coat, reaching arm with ballot toward the box
-    person(d, x+420, y+178, 58, (164,42,55), pants=(40,40,50), hair=(30,25,20), pose="reach", hair_style="short")
+    person(d, x+420, y+178, 58, (158, 26, 46), pants=(40,40,50), hair=(30,25,20), pose="reach", hair_style="short")
     d.rectangle([x+472, y+134, x+498, y+158], fill=(255,255,255), outline=NAVY, width=2)
     d.line([x+476, y+142, x+494, y+142], fill=NAVY, width=2)
     d.line([x+476, y+149, x+494, y+149], fill=NAVY, width=2)
     # queue of voters, varied height / shirt / hair
     person(d, x+150, y+215, 30, (40,60,110), pants=(50,50,55), hair=(20,20,20), pose="down", hair_style="short")
     person(d, x+205, y+212, 34, (110,90,60), pants=(60,55,45), hair=(90,60,30), pose="raised", hair_style="long")
-    person(d, x+258, y+216, 28, (90,110,90), pants=(45,45,50), hair=(200,200,200), pose="down", hair_style="grey")
+    person(d, x+258, y+216, 28, (90,110,90), pants=(45,45,50), hair=(190, 190, 190), pose="down", hair_style="grey")
     # glass ballot box bottom-right, below flag, with slot detail
     bx0, by0 = x+int(w*0.68), y+h-118
-    d.rectangle([bx0, by0, bx0+int(w*0.29), by0+100], fill=(200,225,235), outline=NAVY, width=4)
+    d.rectangle([bx0, by0, bx0+int(w*0.29), by0+100], fill=(168, 203, 226), outline=NAVY, width=4)
     d.rectangle([bx0, by0, bx0+int(w*0.29), by0+16], fill=NAVY)
     d.rectangle([bx0+int(w*0.11), by0-22, bx0+int(w*0.18), by0+4], fill=(255,255,255), outline=NAVY, width=2)
     d.line([bx0+int(w*0.125), by0-9, bx0+int(w*0.165), by0-9], fill=NAVY, width=3)
     d.ellipse([bx0+int(w*0.24), by0+6, bx0+int(w*0.26), by0+12], fill=GOLD)
     for j in range(2):
         d.rectangle([bx0+16+j*88, by0+48, bx0+76+j*88, by0+82], fill=(255,255,255), outline=(150,170,180), width=2)
-        d.line([bx0+24+j*88, by0+58, bx0+68+j*88, by0+58], fill=(120,140,150), width=2)
-        d.line([bx0+24+j*88, by0+68, bx0+60+j*88, by0+68], fill=(120,140,150), width=2)
+        d.line([bx0+24+j*88, by0+58, bx0+68+j*88, by0+58], fill=(100, 120, 135), width=2)
+        d.line([bx0+24+j*88, by0+68, bx0+60+j*88, by0+68], fill=(100, 120, 135), width=2)
     # voting booth far left with curtain folds
-    d.rectangle([x+6, y+130, x+44, y+h-58], fill=(180,200,215), outline=NAVY, width=2)
+    d.rectangle([x+6, y+130, x+44, y+h-58], fill=(150, 176, 198), outline=NAVY, width=2)
     d.line([x+16, y+134, x+16, y+h-62], fill=NAVY, width=2)
     d.line([x+28, y+134, x+28, y+h-62], fill=NAVY, width=2)
 
 def ill2(x, y, w, h):
-    d.rectangle([x, y, x+w, y+h], fill=(238, 222, 190))
-    d.rectangle([x, y, x+w, y+52], fill=(250, 235, 205))
+    d.rectangle([x, y, x+w, y+h], fill=(226, 197, 152))
+    d.rectangle([x, y, x+w, y+52], fill=(240, 214, 164))
     # layered smoke drifting right: pale + dark puffs
     for sx, sy, s, col in [(x+120, y+40, 46, (150,140,130)), (x+200, y+22, 36, (170,160,150)),
                            (x+520, y+30, 40, (150,140,130)), (x+150, y+28, 30, (110,100,95)),
                            (x+560, y+18, 28, (120,110,105)), (x+330, y+34, 26, (160,150,140))]:
         d.ellipse([sx, sy, sx+s, sy+s*0.7], fill=col)
         d.ellipse([sx+20, sy-12, sx+20+s, sy-12+s*0.7], fill=col)
-    d.arc([x+90, y+8, x+260, y+60], 200, 340, fill=(140,130,120), width=3)
+    d.arc([x+90, y+8, x+260, y+60], 200, 340, fill=(128, 116, 104), width=3)
     # damaged wedding hall: roof with tile lines, framed windows, door + steps
     top = y + int(h*0.62); mid = y + int(h*0.32)
-    d.polygon([(x+60, top), (x+360, top), (x+400, y+h-8), (x+20, y+h-8)], fill=(200,170,130))
+    d.polygon([(x+60, top), (x+360, top), (x+400, y+h-8), (x+20, y+h-8)], fill=(186, 146, 96))
     # brick texture lines on the face
     for yy, xa, xb in [(y+215, x+44, x+376), (y+235, x+36, x+384), (y+255, x+29, x+391)]:
-        d.line([xa, yy, xb, yy], fill=(170,140,105), width=2)
+        d.line([xa, yy, xb, yy], fill=(150, 116, 80), width=2)
     # roof tile lines
     for yy, xa, xb in [(y+110, x+174, x+246), (y+130, x+139, x+281), (y+150, x+103, x+317)]:
-        d.line([xa, yy, xb, yy], fill=(120,45,40), width=2)
-    d.polygon([(x+60, top), (x+210, mid), (x+360, top)], fill=(150,60,50))
-    d.ellipse([x+30, y+h-14, x+390, y+h-2], fill=(175,150,120))  # base shadow
+        d.line([xa, yy, xb, yy], fill=(110, 36, 32), width=2)
+    d.polygon([(x+60, top), (x+210, mid), (x+360, top)], fill=(138, 42, 36))
+    d.ellipse([x+30, y+h-14, x+390, y+h-2], fill=(158, 130, 96))  # base shadow
     # framed windows (one cracked)
     winrow(d, x+100, y+205, 1, 44, 36, 0, frame=(255,255,255), glass=(70,60,55))
     winrow(d, x+310, y+205, 1, 44, 36, 0, frame=(255,255,255), glass=(70,60,55))
     d.line([x+108, y+208, x+136, y+238], fill=(255,255,255), width=2)
     # door with frame + steps
-    d.rectangle([x+224, y+186, x+296, y+h-8], fill=(90,50,45), outline=(60,35,30), width=3)
-    d.rectangle([x+218, y+258, x+302, y+266], fill=(160,140,115))
-    d.rectangle([x+212, y+266, x+308, y+h-8], fill=(140,120,100))
+    d.rectangle([x+224, y+186, x+296, y+h-8], fill=(82, 42, 36), outline=(60,35,30), width=3)
+    d.rectangle([x+218, y+258, x+302, y+266], fill=(146, 122, 94))
+    d.rectangle([x+212, y+266, x+308, y+h-8], fill=(128, 104, 80))
     # rubble chunks + dust
     for rx, rw in [(x+420, 60), (x+500, 44), (x+580, 52)]:
         ry = y+h-8
-        d.polygon([(rx, ry), (rx+rw, ry), (rx+rw-10, ry-18), (rx+10, ry-14)], fill=(140,120,100))
+        d.polygon([(rx, ry), (rx+rw, ry), (rx+rw-10, ry-18), (rx+10, ry-14)], fill=(128, 104, 80))
     d.ellipse([x+430, y+h-30, x+460, y+h-18], fill=(180,165,145))
-    d.polygon([(x+380, y+h-20), (x+430, y+h-8), (x+420, y+h-28)], fill=(120,100,85))  # fallen beam
+    d.polygon([(x+380, y+h-20), (x+430, y+h-8), (x+420, y+h-28)], fill=(108, 88, 72))  # fallen beam
     # rescuers, varied
     person(d, x+455, y+h-16, 26, (220,120,40), pants=(50,50,55), hair=(20,20,20), pose="down", hair_style="cap")
     person(d, x+515, y+h-16, 26, (40,90,140), pants=(45,45,50), hair=(60,40,25), pose="raised", hair_style="long")
     # stretcher with a casualty + third rescuer at its foot
     d.line([x+560, y+h-34, x+690, y+h-34], fill=(120,90,60), width=3)
     d.line([x+560, y+h-22, x+690, y+h-22], fill=(120,90,60), width=3)
-    d.rectangle([x+575, y+h-36, x+670, y+h-20], fill=(225,215,195), outline=(150,130,105), width=2)
+    d.rectangle([x+575, y+h-36, x+670, y+h-20], fill=(214, 200, 172), outline=(150,130,105), width=2)
     d.ellipse([x+578, y+h-44, x+594, y+h-28], fill=(232,190,150))
     d.rectangle([x+596, y+h-34, x+650, y+h-24], fill=(40,90,140))
-    person(d, x+672, y+h-16, 26, (200,200,200), pants=(50,50,55), hair=(20,20,20), pose="down", hair_style="short")
+    person(d, x+672, y+h-16, 26, (190, 190, 190), pants=(50,50,55), hair=(20,20,20), pose="down", hair_style="short")
     # string lights / garland remnant
     d.arc([x+40, y+int(h*0.3), x+420, y+int(h*0.85)], 0, 180, fill=(220,150,40), width=3)
     for j in range(6):
@@ -350,15 +350,15 @@ def ill3(x, y, w, h):
     d.line([x+300, y+13, x+300, y+21], fill=(255,255,255), width=2)
     d.line([x+296, y+17, x+304, y+17], fill=(255,255,255), width=2)
     # moon with glow ring
-    d.ellipse([x+w-186, y+8, x+w-130, y+64], fill=(245,230,170))
-    d.ellipse([x+w-180, y+14, x+w-136, y+58], fill=(245,230,170))
+    d.ellipse([x+w-186, y+8, x+w-130, y+64], fill=(248, 224, 140))
+    d.ellipse([x+w-180, y+14, x+w-136, y+58], fill=(248, 224, 140))
     d.ellipse([x+w-174, y+20, x+w-142, y+52], fill=(235,215,150))
     # searchlight beams from the ground
-    d.line([x+150, y+h-42, x+250, y+40], fill=(255,240,180), width=2)
-    d.line([x+550, y+h-42, x+480, y+30], fill=(255,240,180), width=2)
+    d.line([x+150, y+h-42, x+250, y+40], fill=(255, 232, 150), width=2)
+    d.line([x+550, y+h-42, x+480, y+30], fill=(255, 232, 150), width=2)
     # drone trails: orange arcs + drone dots + small drone silhouettes
     for j, yy in enumerate([30, 55, 80, 105]):
-        d.arc([x+20+j*150, y+yy-30, x+260+j*150, y+yy+70], 200, 340, fill=(255,140,40), width=5)
+        d.arc([x+20+j*150, y+yy-30, x+260+j*150, y+yy+70], 200, 340, fill=(255, 126, 30), width=5)
         d.ellipse([x+230+j*150, y+yy+18, x+242+j*150, y+yy+30], fill=(255,180,80))
         dx, dy2 = x+180+j*150, y+yy+8
         d.ellipse([dx-6, dy2-3, dx+6, dy2+3], fill=(40,40,45))
@@ -371,45 +371,45 @@ def ill3(x, y, w, h):
         for k in range(bh//18):
             for m in range(bw//18):
                 if (bi+k+m) % 3 == 0:
-                    d.rectangle([bx+6+m*18, y+h-30-bh+8+k*18, bx+12+m*18, y+h-30-bh+14+k*18], fill=(255,200,90))
+                    d.rectangle([bx+6+m*18, y+h-30-bh+8+k*18, bx+12+m*18, y+h-30-bh+14+k*18], fill=(255, 190, 60))
     # spire tower with red beacon
     d.polygon([(x+640, y+h-42-150), (x+648, y+h-42-185), (x+656, y+h-42-150)], fill=(30,40,80))
-    d.ellipse([x+644, y+h-42-192, x+652, y+h-42-184], fill=(255,60,60))
-    d.ellipse([x+312, y+h-42-148, x+320, y+h-42-140], fill=(255,60,60))
+    d.ellipse([x+644, y+h-42-192, x+652, y+h-42-184], fill=(255, 48, 48))
+    d.ellipse([x+312, y+h-42-148, x+320, y+h-42-140], fill=(255, 48, 48))
     # city base band
-    d.rectangle([x, y+h-42, x+w, y+h], fill=(20,26,55))
+    d.rectangle([x, y+h-42, x+w, y+h], fill=(16, 22, 48))
     d.rectangle([x, y+h-42, x+w, y+h-38], fill=(45,55,95))
 
 def ill4(x, y, w, h):
-    d.rectangle([x, y, x+w, y+h], fill=(214, 228, 235))
+    d.rectangle([x, y, x+w, y+h], fill=(162, 198, 226))
     # distant ridge
-    d.polygon([(x, y+90), (x+90, y+45), (x+200, y+90)], fill=(175,190,200))
+    d.polygon([(x, y+90), (x+90, y+45), (x+200, y+90)], fill=(128, 158, 182))
     # mountains with slope shading + snow
-    d.polygon([(x, y+90), (x+140, y+10), (x+280, y+90)], fill=(140,160,175))
-    d.polygon([(x+140, y+10), (x+280, y+90), (x+140, y+90)], fill=(125,145,162))
+    d.polygon([(x, y+90), (x+140, y+10), (x+280, y+90)], fill=(104, 132, 158))
+    d.polygon([(x+140, y+10), (x+280, y+90), (x+140, y+90)], fill=(92, 118, 146))
     d.polygon([(x+140, y+10), (x+180, y+38), (x+120, y+38)], fill=(255,255,255))
-    d.polygon([(x+220, y+90), (x+380, y+20), (x+540, y+90)], fill=(120,145,165))
-    d.polygon([(x+380, y+20), (x+540, y+90), (x+380, y+90)], fill=(108,132,152))
+    d.polygon([(x+220, y+90), (x+380, y+20), (x+540, y+90)], fill=(96, 126, 150))
+    d.polygon([(x+380, y+20), (x+540, y+90), (x+380, y+90)], fill=(84, 112, 138))
     d.polygon([(x+380, y+20), (x+415, y+48), (x+350, y+48)], fill=(255,255,255))
     d.polygon([(x+480, y+90), (x+620, y+30), (x+w, y+90)], fill=(150,168,180))
     d.polygon([(x+620, y+30), (x+650, y+52), (x+595, y+52)], fill=(255,255,255))
     # school building with brick texture, framed windows, door + steps, tiled roof
-    d.rectangle([x+90, y+110, x+520, y+h-30], fill=(240,225,190), outline=(120,90,60), width=3)
+    d.rectangle([x+90, y+110, x+520, y+h-30], fill=(230, 206, 158), outline=(120,90,60), width=3)
     for yy in range(y+120, y+h-40, 14):
-        d.line([x+94, yy, x+516, yy], fill=(220,200,165), width=2)
-    d.polygon([(x+70, y+110), (x+305, y+70), (x+540, y+110)], fill=(170,50,45))
+        d.line([x+94, yy, x+516, yy], fill=(200, 174, 128), width=2)
+    d.polygon([(x+70, y+110), (x+305, y+70), (x+540, y+110)], fill=(152, 36, 32))
     for yy, xa, xb in [(y+82, x+235, x+375), (y+94, x+164, x+446)]:
-        d.line([xa, yy, xb, yy], fill=(130,35,30), width=2)
+        d.line([xa, yy, xb, yy], fill=(118, 28, 26), width=2)
     # name board above the door
     d.rectangle([x+268, y+116, x+348, y+138], fill=(255,255,255), outline=NAVY, width=2)
     _sf = SANS_B(14)
     d.text((x+308-d.textlength("SCHOOL", font=_sf)/2, y+121), "SCHOOL", font=_sf, fill=NAVY)
     # door with frame + steps
-    d.rectangle([x+270, y+170, x+340, y+h-30], fill=(120,70,55), outline=(80,45,35), width=3)
-    d.rectangle([x+296, y+205, x+304, y+213], fill=(255,200,60))
-    d.rectangle([x+260, y+h-30, x+350, y+h-22], fill=(190,180,165))
-    d.rectangle([x+250, y+h-22, x+360, y+h-14], fill=(170,160,145))
-    d.rectangle([x+240, y+h-14, x+370, y+h-6], fill=(150,140,125))
+    d.rectangle([x+270, y+170, x+340, y+h-30], fill=(108, 58, 44), outline=(80,45,35), width=3)
+    d.rectangle([x+296, y+205, x+304, y+213], fill=(255, 190, 40))
+    d.rectangle([x+260, y+h-30, x+350, y+h-22], fill=(176, 162, 140))
+    d.rectangle([x+250, y+h-22, x+360, y+h-14], fill=(158, 144, 122))
+    d.rectangle([x+240, y+h-14, x+370, y+h-6], fill=(140, 126, 104))
     # framed windows with cross mullions (middle one cracked)
     winrow(d, x+120, y+140, 1, 50, 40, 0, frame=(255,255,255), glass=(90,130,160))
     winrow(d, x+230, y+140, 1, 50, 40, 0, frame=(255,255,255), glass=(90,130,160))
@@ -422,40 +422,40 @@ def ill4(x, y, w, h):
     # flagpole with gold flag
     d.rectangle([x+583, y+95, x+587, y+h-30], fill=(80,80,80), width=2)
     d.ellipse([x+579, y+91, x+591, y+99], fill=GOLD)
-    d.polygon([(x+587, y+95), (x+627, y+103), (x+587, y+113)], fill=(200,60,50))
+    d.polygon([(x+587, y+95), (x+627, y+103), (x+587, y+113)], fill=(192, 48, 40))
     # rubble + fallen roof tile
-    d.polygon([(x+520, y+h-30), (x+620, y+h-30), (x+600, y+h-70), (x+540, y+h-60)], fill=(160,140,115))
-    d.polygon([(x+560, y+h-30), (x+600, y+h-30), (x+590, y+h-48), (x+568, y+h-44)], fill=(140,120,100))
+    d.polygon([(x+520, y+h-30), (x+620, y+h-30), (x+600, y+h-70), (x+540, y+h-60)], fill=(146, 122, 94))
+    d.polygon([(x+560, y+h-30), (x+600, y+h-30), (x+590, y+h-48), (x+568, y+h-44)], fill=(128, 104, 80))
     # rescuers + a child being helped
     person(d, x+580, y+h-40, 34, (200,90,40), pants=(50,50,55), hair=(20,20,20), pose="reach", hair_style="cap")
     person(d, x+650, y+h-40, 34, (40,100,140), pants=(45,45,50), hair=(60,40,25), pose="down", hair_style="long")
     person(d, x+615, y+h-40, 22, (240,220,80), pants=(50,50,55), hair=(20,20,20), pose="down", hair_style="short")
     tree(d, x+40, y+h-40, 22); tree(d, x+w-30, y+h-40, 22)
-    d.ellipse([x+55, y+h-18, x+85, y+h-8], fill=(80,130,70))
-    d.ellipse([x+w-75, y+h-18, x+w-45, y+h-8], fill=(80,130,70))
+    d.ellipse([x+55, y+h-18, x+85, y+h-8], fill=(70, 122, 62))
+    d.ellipse([x+w-75, y+h-18, x+w-45, y+h-8], fill=(70, 122, 62))
 
 def ill5(x, y, w, h):
-    d.rectangle([x, y, x+w, y+70], fill=(175, 215, 235))
+    d.rectangle([x, y, x+w, y+70], fill=(138, 193, 230))
     # clouds
     for cx0, cy0 in [(x+40, y+16), (x+430, y+10), (x+580, y+30)]:
         d.ellipse([cx0, cy0, cx0+70, cy0+28], fill=(255,255,255))
         d.ellipse([cx0+40, cy0+10, cx0+110, cy0+34], fill=(255,255,255))
     # sun
-    d.ellipse([x+215, y+10, x+251, y+46], fill=(255,220,120))
-    d.rectangle([x, y+70, x+w, y+h], fill=(40, 110, 165))
+    d.ellipse([x+215, y+10, x+251, y+46], fill=(255, 208, 90))
+    d.rectangle([x, y+70, x+w, y+h], fill=(22, 98, 158))
     # horizon line + distant ship silhouette
-    d.line([x, y+70, x+w, y+70], fill=(120,180,210), width=2)
-    d.polygon([(x+210, y+62), (x+270, y+62), (x+260, y+70), (x+220, y+70)], fill=(90,130,160))
-    d.rectangle([x+230, y+50, x+250, y+62], fill=(90,130,160))
+    d.line([x, y+70, x+w, y+70], fill=(100, 165, 200), width=2)
+    d.polygon([(x+210, y+62), (x+270, y+62), (x+260, y+70), (x+220, y+70)], fill=(76, 116, 148))
+    d.rectangle([x+230, y+50, x+250, y+62], fill=(76, 116, 148))
     # waves + foam
     for j in range(5):
         d.arc([x+30+j*140, y+110, x+110+j*140, y+150], 0, 180, fill=(255,255,255), width=3)
     for j in range(6):
-        d.arc([x+10+j*120, y+200, x+70+j*120, y+228], 0, 180, fill=(200,230,245), width=3)
+        d.arc([x+10+j*120, y+200, x+70+j*120, y+228], 0, 180, fill=(190, 224, 242), width=3)
     for fx0, fy0 in [(x+180, y+160), (x+420, y+190), (x+600, y+170), (x+90, y+230)]:
         d.ellipse([fx0, fy0, fx0+26, fy0+8], fill=(255,255,255))
     # research vessel (centre, grey): portholes, deck rail, mast + flag, funnel, lifeboat
-    d.polygon([(x+220, y+95), (x+520, y+95), (x+490, y+130), (x+250, y+130)], fill=(200,205,210))
+    d.polygon([(x+220, y+95), (x+520, y+95), (x+490, y+130), (x+250, y+130)], fill=(186, 192, 200))
     for px0 in range(x+280, x+470, 45):
         d.ellipse([px0, y+106, px0+9, y+115], fill=(30,60,90), outline=(255,255,255), width=1)
     d.rectangle([x+300, y+60, x+430, y+95], fill=(240,240,240))
@@ -464,23 +464,23 @@ def ill5(x, y, w, h):
         d.line([vx0, y+60, vx0, y+52], fill=(120,120,120), width=2)
     d.rectangle([x+330, y+40, x+380, y+60], fill=(180,60,50))
     d.rectangle([x+330, y+40, x+380, y+47], fill=(60,60,60))
-    d.rectangle([x+395, y+78, x+425, y+90], fill=(255,140,40), outline=(200,90,20), width=2)
+    d.rectangle([x+395, y+78, x+425, y+90], fill=(255, 126, 30), outline=(200,90,20), width=2)
     d.line([x+455, y+60, x+455, y+28], fill=(60,60,60), width=3)
-    d.polygon([(x+455, y+28), (x+485, y+34), (x+455, y+42)], fill=(200,40,40))
+    d.polygon([(x+455, y+28), (x+485, y+34), (x+455, y+42)], fill=(192, 30, 32))
     # coast guard ship (right, white/orange): portholes, mast + flag, bow foam
     d.polygon([(x+540, y+120), (x+700, y+120), (x+680, y+150), (x+560, y+150)], fill=(255,255,255))
     for px0 in range(x+575, x+665, 30):
         d.ellipse([px0, y+130, px0+8, y+138], fill=(30,60,90))
-    d.rectangle([x+580, y+95, x+650, y+120], fill=(255,140,40))
+    d.rectangle([x+580, y+95, x+650, y+120], fill=(255, 126, 30))
     d.rectangle([x+600, y+78, x+630, y+95], fill=(255,255,255))
-    d.rectangle([x+606, y+82, x+624, y+91], fill=(90,130,160))
+    d.rectangle([x+606, y+82, x+624, y+91], fill=(76, 116, 148))
     d.line([x+640, y+78, x+640, y+58], fill=(60,60,60), width=3)
-    d.polygon([(x+640, y+58), (x+662, y+63), (x+640, y+69)], fill=(255,140,40))
+    d.polygon([(x+640, y+58), (x+662, y+63), (x+640, y+69)], fill=(255, 126, 30))
     d.arc([x+660, y+140, x+700, y+165], 270, 90, fill=(255,255,255), width=3)
     # aircraft top-left with windows
-    d.ellipse([x+30, y+55, x+150, y+75], fill=(230,230,230))
-    d.polygon([(x+150, y+60), (x+200, y+52), (x+200, y+68)], fill=(200,200,200))
-    d.polygon([(x+80, y+55), (x+95, y+35), (x+110, y+55)], fill=(180,180,180))
+    d.ellipse([x+30, y+55, x+150, y+75], fill=(220, 220, 220))
+    d.polygon([(x+150, y+60), (x+200, y+52), (x+200, y+68)], fill=(190, 190, 190))
+    d.polygon([(x+80, y+55), (x+95, y+35), (x+110, y+55)], fill=(168, 168, 168))
     for wx0 in range(x+50, x+130, 14):
         d.ellipse([wx0, y+62, wx0+5, y+67], fill=(60,90,120))
     # small fishing boat bottom-left with a fisher
@@ -490,27 +490,27 @@ def ill5(x, y, w, h):
     person(d, x+122, y+192, 13, (240,220,60), pants=(40,40,50), hair=(20,20,20), pose="down", hair_style="short")
     # buoy with light + reflection
     d.polygon([(x+60, y+150), (x+90, y+150), (x+82, y+130), (x+68, y+130)], fill=(220,60,40))
-    d.ellipse([x+71, y+122, x+79, y+130], fill=(255,220,120))
+    d.ellipse([x+71, y+122, x+79, y+130], fill=(255, 210, 100))
     d.ellipse([x+58, y+154, x+92, y+160], fill=(220,120,100))
 
 def ill6(x, y, w, h):
-    d.rectangle([x, y, x+w, y+80], fill=(30, 45, 80))  # stands
+    d.rectangle([x, y, x+w, y+80], fill=(24, 38, 74))  # stands
     # crowd dots, two rows
     for j in range(28):
         cxp = x+12+(j%14)*52; cyp = y+14+(j//14)*28
-        d.ellipse([cxp, cyp, cxp+10, cyp+10], fill=[(220,60,60),(255,255,255),(255,200,60),(80,160,220)][j%4])
+        d.ellipse([cxp, cyp, cxp+10, cyp+10], fill=[(220,60,60),(255,255,255),(255, 190, 40),(80,160,220)][j%4])
     # scoreboard — unchanged
-    d.rectangle([x+70, y+18, x+w-190, y+72], fill=(15,15,20), outline=(255,200,60), width=3)
+    d.rectangle([x+70, y+18, x+w-190, y+72], fill=(15,15,20), outline=(255, 190, 40), width=3)
     d.text((x+92, y+24), "STRETFORD END", font=SANS_B(18), fill=(255,255,255))
-    d.text((x+92, y+44), "MAN UTD  0 – 4  BRENTFORD", font=SANS_B(24), fill=(255,200,60))
+    d.text((x+92, y+44), "MAN UTD  0 – 4  BRENTFORD", font=SANS_B(24), fill=(255, 190, 40))
     # pitch with mowing stripes
-    d.rectangle([x, y+80, x+w, y+h], fill=(50, 150, 70))
+    d.rectangle([x, y+80, x+w, y+h], fill=(34, 138, 58))
     d.rectangle([x, y+80, x+w, y+92], fill=(255,255,255))
     for j in range(6):
-        d.rectangle([x+j*(w//6), y+92, x+(j+1)*(w//6), y+h], fill=(55,160,75) if j%2 else (45,140,65))
+        d.rectangle([x+j*(w//6), y+92, x+(j+1)*(w//6), y+h], fill=(40, 152, 66) if j%2 else (28, 124, 52))
     # grass texture dashes
     for gx0, gy0 in [(x+60,y+200),(x+180,y+230),(x+480,y+210),(x+620,y+235),(x+250,y+180),(x+540,y+170)]:
-        d.line([gx0, gy0, gx0+14, gy0], fill=(35,120,55), width=3)
+        d.line([gx0, gy0, gx0+14, gy0], fill=(28, 108, 48), width=3)
     # halfway line + centre circle + spot
     d.ellipse([x+w//2-60, y+120, x+w//2+60, y+175], fill=None, outline=(255,255,255), width=3)
     d.line([x+w//2, y+92, x+w//2, y+h], fill=(255,255,255), width=3)
@@ -528,22 +528,22 @@ def ill6(x, y, w, h):
     for cxx, cyy, a0, a1 in [(x, y+92, 0, 90), (x+w, y+92, 90, 180), (x, y+h, 270, 360), (x+w, y+h, 180, 270)]:
         d.arc([cxx-20, cyy-20, cxx+20, cyy+20], a0, a1, fill=(255,255,255), width=3)
     # players: red vs white kits, running poses, bigger
-    person(d, x+140, y+246, 40, (200,30,30), pants=(255,255,255), hair=(20,20,20), pose="run", hair_style="short")
-    person(d, x+300, y+252, 36, (200,30,30), pants=(255,255,255), hair=(60,40,25), pose="run", hair_style="short")
+    person(d, x+140, y+246, 40, (192, 24, 24), pants=(255,255,255), hair=(20,20,20), pose="run", hair_style="short")
+    person(d, x+300, y+252, 36, (192, 24, 24), pants=(255,255,255), hair=(60,40,25), pose="run", hair_style="short")
     person(d, x+455, y+252, 36, (255,255,255), pants=(30,30,40), hair=(20,20,20), pose="run", hair_style="cap")
-    person(d, x+560, y+246, 40, (255,255,255), pants=(30,30,40), hair=(200,200,200), pose="run", hair_style="grey")
+    person(d, x+560, y+246, 40, (255,255,255), pants=(30,30,40), hair=(190, 190, 190), pose="run", hair_style="grey")
     # ball at the red striker's feet
     d.ellipse([x+378, y+250, x+394, y+266], fill=(255,255,255), outline=(0,0,0), width=2)
     d.ellipse([x+384, y+256, x+388, y+260], fill=(0,0,0))
 
 def ill7(x, y, w, h):
-    d.rectangle([x, y, x+w, y+90], fill=(200, 210, 220))
+    d.rectangle([x, y, x+w, y+90], fill=(162, 192, 218))
     # pale sun + clouds
-    d.ellipse([x+500, y+8, x+536, y+44], fill=(255,235,170))
+    d.ellipse([x+500, y+8, x+536, y+44], fill=(255, 224, 130))
     d.ellipse([x+330, y+12, x+390, y+30], fill=(255,255,255))
     d.ellipse([x+360, y+20, x+420, y+36], fill=(255,255,255))
     # buildings with framed windows, roof lines, antenna, shop awning
-    for bx, bw, bh, col in [(x+10,90,70,(180,170,150)), (x+110,70,90,(160,150,140)), (x+190,100,60,(200,185,160)), (x+300,110,80,(175,165,150))]:
+    for bx, bw, bh, col in [(x+10,90,70,(158, 138, 108)), (x+110,70,90,(160,150,140)), (x+190,100,60,(200,185,160)), (x+300,110,80,(175,165,150))]:
         d.rectangle([bx, y+90-bh, bx+bw, y+90], fill=col, outline=(120,110,100), width=2)
         d.line([bx, y+90-bh, bx+bw, y+90-bh], fill=(90,80,70), width=3)
         for k in range(3):
@@ -553,12 +553,12 @@ def ill7(x, y, w, h):
             d.rectangle([bx+14+k*30, y+90-bh+36, bx+26+k*30, y+90-bh+52], fill=(255,255,255), outline=(60,80,110), width=2)
             d.rectangle([bx+16+k*30, y+90-bh+38, bx+24+k*30, y+90-bh+50], fill=(60,80,110))
     # square ground with road markings
-    d.rectangle([x, y+90, x+w, y+h], fill=(210, 200, 180))
-    d.line([x, y+90, x+w, y+90], fill=(160,150,135), width=3)
+    d.rectangle([x, y+90, x+w, y+h], fill=(192, 174, 138))
+    d.line([x, y+90, x+w, y+90], fill=(140, 126, 106), width=3)
     for mx0 in range(x+20, x+w-20, 60):
         d.rectangle([mx0, y+265, mx0+30, y+271], fill=(255,255,255))
     # crowd of 8 protesters, varied shirts / hair / poses + placards
-    shirts = [(200,40,40),(40,60,120),(220,220,220),(60,140,80),(220,180,40),(200,40,40),(40,60,120),(120,120,120)]
+    shirts = [(192, 30, 32),(40,60,120),(220,220,220),(60,140,80),(220,180,40),(192, 30, 32),(40,60,120),(120,120,120)]
     hairs = ["short", "long", "bun", "cap", "short", "grey", "long", "short"]
     poses = ["raised", "down", "raised", "down", "raised", "down", "raised", "down"]
     for j in range(8):
@@ -573,16 +573,16 @@ def ill7(x, y, w, h):
         fpl = SANS_B(13)
         d.text((px-d.textlength(txt, font=fpl)/2, y+31), txt, font=fpl, fill=NAVY)
     # tear-gas puffs near the crowd
-    d.ellipse([x+300, y+185, x+340, y+200], fill=(190,190,185))
-    d.ellipse([x+520, y+195, x+555, y+208], fill=(190,190,185))
+    d.ellipse([x+300, y+185, x+340, y+200], fill=(176, 176, 170))
+    d.ellipse([x+520, y+195, x+555, y+208], fill=(176, 176, 170))
     # police van: real vehicle with windows, wheels+hubs, lights, grille, roof bar
-    d.ellipse([x+430, y+168, x+670, y+182], fill=(150,140,125))  # shadow
+    d.ellipse([x+430, y+168, x+670, y+182], fill=(136, 124, 106))  # shadow
     car(d, x+430, y+100, 230, 75, (28,55,105), lightbar=True)
     d.text((x+490, y+128), "POLICE", font=SANS_B(16), fill=(255,255,255))
     # water cannon nozzle + spray arcs
     d.line([x+430, y+122, x+382, y+102], fill=(90,110,130), width=8)
     for j in range(3):
-        d.arc([x+260, y+62+j*12, x+380, y+122+j*12], 180, 270, fill=(150,200,230), width=3)
+        d.arc([x+260, y+62+j*12, x+380, y+122+j*12], 180, 270, fill=(130, 190, 225), width=3)
     # police officer standing by the van
     person(d, x+400, y+215, 34, (28,55,105), pants=(30,30,40), hair=(20,20,20), pose="down", hair_style="cap")
 
@@ -592,8 +592,8 @@ def ill8(x, y, w, h):
     # stars + crescent moon
     for sx, sy in [(x+30,y+18),(x+120,y+40),(x+260,y+14),(x+420,y+30),(x+640,y+16),(x+90,y+70),
                    (x+200,y+60),(x+500,y+60),(x+600,y+90),(x+160,y+100),(x+380,y+80)]:
-        d.ellipse([sx, sy, sx+4, sy+4], fill=(255,220,120))
-    d.ellipse([x+455, y+48, x+483, y+76], fill=(245,230,170))
+        d.ellipse([sx, sy, sx+4, sy+4], fill=(255, 210, 100))
+    d.ellipse([x+455, y+48, x+483, y+76], fill=(248, 224, 140))
     d.ellipse([x+462, y+44, x+486, y+70], fill=(12,18,48))
     # distant mountain ridge behind the skyline
     d.polygon([(x, y+h-30), (x+120, y+h-110), (x+260, y+h-30)], fill=(18,28,60))
@@ -602,34 +602,34 @@ def ill8(x, y, w, h):
     blds = [(x+10,55,70),(x+70,48,105),(x+125,62,135),(x+195,50,90),(x+252,72,155),
             (x+332,58,115),(x+398,62,85),(x+466,52,125),(x+525,66,95),(x+598,60,140),(x+665,35,80)]
     for bi, (bx, bw, bh) in enumerate(blds):
-        d.rectangle([bx, y+h-30-bh, bx+bw, y+h-30], fill=(25,35,75))
+        d.rectangle([bx, y+h-30-bh, bx+bw, y+h-30], fill=(22, 32, 70))
         for k in range(bh//18):
             for m in range(bw//18):
                 if (bi+k+m) % 2 == 0:
-                    d.rectangle([bx+6+m*18, y+h-30-bh+8+k*18, bx+12+m*18, y+h-30-bh+14+k*18], fill=(255,200,90))
+                    d.rectangle([bx+6+m*18, y+h-30-bh+8+k*18, bx+12+m*18, y+h-30-bh+14+k*18], fill=(255, 190, 60))
     # second slim tower with spire + red beacon
-    d.polygon([(x+612, y+h-30-140), (x+622, y+h-30-175), (x+632, y+h-30-140)], fill=(35,55,110))
-    d.ellipse([x+618, y+h-30-182, x+626, y+h-30-174], fill=(255,60,60))
+    d.polygon([(x+612, y+h-30-140), (x+622, y+h-30-175), (x+632, y+h-30-140)], fill=(32, 50, 104))
+    d.ellipse([x+618, y+h-30-182, x+626, y+h-30-174], fill=(255, 48, 48))
     # Taipei 101-like tower centre-right with lit tiers
     tx = x+w//2
-    d.polygon([(tx-28, y+h-30), (tx-18, y+18), (tx+18, y+18), (tx+28, y+h-30)], fill=(35,55,110))
+    d.polygon([(tx-28, y+h-30), (tx-18, y+18), (tx+18, y+18), (tx+28, y+h-30)], fill=(32, 50, 104))
     for k in range(5):
-        d.rectangle([tx-20, y+30+k*22, tx+20, y+36+k*22], fill=(255,200,90))
-    d.ellipse([tx-4, y+10, tx+4, y+18], fill=(255,60,60))
+        d.rectangle([tx-20, y+30+k*22, tx+20, y+36+k*22], fill=(255, 190, 60))
+    d.ellipse([tx-4, y+10, tx+4, y+18], fill=(255, 48, 48))
     # board — unchanged
-    d.rectangle([x+70, y+16, x+314, y+56], fill=(15,15,20), outline=(255,200,60), width=3)
-    d.text((x+82, y+24), "TAIPEI  53.7 – 45.7", font=SANS_B(20), fill=(255,200,60))
+    d.rectangle([x+70, y+16, x+314, y+56], fill=(15,15,20), outline=(255, 190, 40), width=3)
+    d.text((x+82, y+24), "TAIPEI  53.7 – 45.7", font=SANS_B(20), fill=(255, 190, 40))
     # street + lamps + people silhouettes
     d.rectangle([x, y+h-30, x+w, y+h], fill=(20,25,55))
     for lx0 in (x+120, x+560):
         d.line([lx0, y+h-30, lx0, y+h-78], fill=(60,60,70), width=3)
-        d.ellipse([lx0-16, y+h-88, lx0+16, y+h-72], fill=(255,220,120))
-        d.ellipse([lx0-7, y+h-84, lx0+7, y+h-76], fill=(255,240,180))
+        d.ellipse([lx0-16, y+h-88, lx0+16, y+h-72], fill=(255, 210, 100))
+        d.ellipse([lx0-7, y+h-84, lx0+7, y+h-76], fill=(255, 232, 150))
     for j, sh in enumerate([(120,120,140),(90,90,120),(140,110,110),(110,110,130),(100,100,115),(130,120,140)]):
         person(d, x+50+j*90, y+h-8, 20, sh, pants=(25,25,35), hair=(20,20,20), pose="down", hair_style="short")
 
 def ill9(x, y, w, h):
-    d.rectangle([x, y, x+w, y+80], fill=(190, 220, 235))
+    d.rectangle([x, y, x+w, y+80], fill=(148, 198, 230))
     # clouds + birds
     d.ellipse([x+60, y+14, x+130, y+40], fill=(255,255,255))
     d.ellipse([x+100, y+24, x+170, y+48], fill=(255,255,255))
@@ -642,24 +642,24 @@ def ill9(x, y, w, h):
     for ax0, ay0 in [(x+430, y+16), (x+460, y+26), (x+495, y+18)]:
         d.ellipse([ax0, ay0, ax0+6, ay0+5], fill=(150,150,150))
     # volcano with slope shading, rock texture, snow cap + streaks, glowing crater
-    d.polygon([(x+60, y+110), (x+330, y+10), (x+600, y+110)], fill=(120,130,145))
-    d.polygon([(x+330, y+10), (x+600, y+110), (x+330, y+110)], fill=(105,115,130))
+    d.polygon([(x+60, y+110), (x+330, y+10), (x+600, y+110)], fill=(98, 108, 130))
+    d.polygon([(x+330, y+10), (x+600, y+110), (x+330, y+110)], fill=(84, 94, 118))
     for lx0, ly0, lx1, ly1 in [(x+180, y+60, x+210, y+75), (x+220, y+45, x+250, y+60),
                                (x+420, y+55, x+450, y+70), (x+470, y+75, x+500, y+88),
                                (x+150, y+85, x+185, y+95), (x+500, y+95, x+535, y+105)]:
-        d.line([lx0, ly0, lx1, ly1], fill=(90,100,115), width=3)
+        d.line([lx0, ly0, lx1, ly1], fill=(78, 88, 104), width=3)
     d.polygon([(x+330, y+10), (x+365, y+42), (x+295, y+42)], fill=(255,255,255))
     d.polygon([(x+318, y+42), (x+326, y+42), (x+322, y+70)], fill=(255,255,255))
     d.polygon([(x+340, y+42), (x+348, y+42), (x+344, y+66)], fill=(255,255,255))
-    d.polygon([(x+330, y+10), (x+350, y+30), (x+315, y+30)], fill=(200,60,40))  # crater glow
+    d.polygon([(x+330, y+10), (x+350, y+30), (x+315, y+30)], fill=(192, 48, 32))  # crater glow
     for lx0, ly0 in [(x+335, y+34), (x+345, y+40), (x+325, y+44)]:
-        d.ellipse([lx0, ly0, lx0+5, ly0+5], fill=(255,140,40))
+        d.ellipse([lx0, ly0, lx0+5, ly0+5], fill=(255, 126, 30))
     # sea
-    d.rectangle([x, y+110, x+w, y+h], fill=(50, 120, 170))
+    d.rectangle([x, y+110, x+w, y+h], fill=(32, 104, 164))
     # seismic rings, neat and even
     for r in [30, 55, 80, 105]:
         d.ellipse([x+480-r, y+150-r*0.45, x+480+r, y+150+r*0.45], outline=(255,255,255), width=3)
-    d.ellipse([x+472, y+142, x+488, y+158], fill=(200,40,40))
+    d.ellipse([x+472, y+142, x+488, y+158], fill=(192, 30, 32))
     d.ellipse([x+476, y+146, x+484, y+154], fill=(255,255,255))
     # ship with portholes, windows, funnel + smoke, mast + flag
     d.polygon([(x+80, y+150), (x+220, y+150), (x+200, y+175), (x+100, y+175)], fill=(40,40,50))
@@ -669,10 +669,10 @@ def ill9(x, y, w, h):
     for wx0 in range(x+136, x+176, 14):
         d.rectangle([wx0, y+132, wx0+8, y+140], fill=(60,90,120))
     d.rectangle([x+185, y+130, x+200, y+150], fill=(60,60,70))
-    d.rectangle([x+185, y+130, x+200, y+136], fill=(255,140,40))
-    d.ellipse([x+188, y+120, x+198, y+130], fill=(180,180,180))
+    d.rectangle([x+185, y+130, x+200, y+136], fill=(255, 126, 30))
+    d.ellipse([x+188, y+120, x+198, y+130], fill=(168, 168, 168))
     d.line([x+150, y+125, x+150, y+100], fill=(60,60,60), width=3)
-    d.polygon([(x+150, y+100), (x+168, y+105), (x+150, y+111)], fill=(200,40,40))
+    d.polygon([(x+150, y+100), (x+168, y+105), (x+150, y+111)], fill=(192, 30, 32))
     d.arc([x+195, y+172, x+235, y+190], 270, 90, fill=(255,255,255), width=3)
     # second small boat near the rings
     d.polygon([(x+560, y+195), (x+640, y+195), (x+628, y+212), (x+572, y+212)], fill=(200,90,50))
@@ -682,14 +682,14 @@ def ill9(x, y, w, h):
     for j in range(4):
         d.arc([x+20+j*160, y+185, x+100+j*160, y+215], 0, 180, fill=(255,255,255), width=3)
     for j in range(5):
-        d.arc([x+60+j*130, y+235, x+120+j*130, y+258], 0, 180, fill=(200,230,245), width=3)
+        d.arc([x+60+j*130, y+235, x+120+j*130, y+258], 0, 180, fill=(190, 224, 242), width=3)
     # lighthouse on a rocky outcrop, bottom-left
     d.polygon([(x+15, y+h), (x+90, y+h), (x+80, y+240), (x+25, y+240)], fill=(110,115,120))
     d.polygon([(x+38, y+240), (x+62, y+240), (x+58, y+190), (x+42, y+190)], fill=(255,255,255))
-    d.rectangle([x+40, y+205, x+60, y+215], fill=(200,40,40))
-    d.rectangle([x+41, y+222, x+59, y+232], fill=(200,40,40))
-    d.ellipse([x+44, y+182, x+56, y+194], fill=(255,220,120))
-    d.ellipse([x+36, y+176, x+64, y+200], fill=(255,240,180))
+    d.rectangle([x+40, y+205, x+60, y+215], fill=(192, 30, 32))
+    d.rectangle([x+41, y+222, x+59, y+232], fill=(192, 30, 32))
+    d.ellipse([x+44, y+182, x+56, y+194], fill=(255, 210, 100))
+    d.ellipse([x+36, y+176, x+64, y+200], fill=(255, 232, 150))
 
 
 ILLS = {1: ill1, 2: ill2, 3: ill3, 4: ill4, 5: ill5, 6: ill6, 7: ill7, 8: ill8, 9: ill9}
@@ -729,13 +729,13 @@ STORIES = [
 def card(s, x, y, w, ill_h, head_size, deck_size, kicker_size=21):
     n, kick, head, deck, why, src, status = s
     # border
-    d.rectangle([x, y, x+w, y+ill_h+170], outline=(190,180,160), width=2)
+    d.rectangle([x, y, x+w, y+ill_h+170], outline=(165, 145, 115), width=2)
     draw_ill(n, x+2, y+2, w-4, ill_h-4)
     badge_pill(d, x+2, y+2, w-4, ill_h-4, n, status)
     ty = y + ill_h + 10
     ty = textbox(d, f"s{n}-kicker", kick, SANS_B(kicker_size), x+10, ty, w-20, CRIMSON, lh=kicker_size+6)
     ty = textbox(d, f"s{n}-head", head, SERIF_B(head_size), x+10, ty+2, w-20, NAVY2, lh=head_size+7)
-    ty = textbox(d, f"s{n}-deck", deck, SERIF(deck_size), x+10, ty+2, w-20, (50,50,50), lh=deck_size+6)
+    ty = textbox(d, f"s{n}-deck", deck, SERIF(deck_size), x+10, ty+2, w-20, (48, 44, 38), lh=deck_size+6)
     if why:
         ty = textbox(d, f"s{n}-why", why, SANS_B(20), x+10, ty+4, w-20, GOLD2, lh=26)
     textbox(d, f"s{n}-src", src, SANS(17), x+10, ty+4, w-20, GREY, lh=22)
@@ -745,13 +745,13 @@ def card(s, x, y, w, ill_h, head_size, deck_size, kicker_size=21):
 LY = 424
 # story 1 wide left
 s1w = 1210
-d.rectangle([MX, LY, MX+s1w, LY+606], outline=(190,180,160), width=2)
+d.rectangle([MX, LY, MX+s1w, LY+606], outline=(165, 145, 115), width=2)
 draw_ill(1, MX+2, LY+2, s1w-4, 288)
 badge_pill(d, MX+2, LY+2, s1w-4, 288, 1, "OFFICIAL")
 ty = LY + 300
 ty = textbox(d, "s1-kicker", "MADRID — ELECTION", SANS_B(24), MX+12, ty, s1w-24, CRIMSON, lh=30)
 ty = textbox(d, "s1-head", STORIES[0][2], SERIF_B(58), MX+12, ty+4, s1w-24, NAVY2, lh=64)
-ty = textbox(d, "s1-deck", STORIES[0][3], SERIF(27), MX+12, ty+4, s1w-24, (50,50,50), lh=34)
+ty = textbox(d, "s1-deck", STORIES[0][3], SERIF(27), MX+12, ty+4, s1w-24, (48, 44, 38), lh=34)
 ty = textbox(d, "s1-why", "WHY IT MATTERS   Spain could seat its first far-right ministers since Franco.", SANS_B(22), MX+12, ty+6, s1w-24, GOLD2, lh=28)
 textbox(d, "s1-src", "Reuters · El País (Interior Ministry results)", SANS(18), MX+12, ty+6, s1w-24, GREY, lh=24)
 # stories 2,3 right stacked
@@ -760,14 +760,14 @@ rw = W - MX - rx
 for idx, (sy, sh) in enumerate([(LY, 298), (LY+308, 278)]):
     s = STORIES[1+idx]
     n, kick, head, deck, why, src, status = s
-    d.rectangle([rx, sy, rx+rw, sy+sh], outline=(190,180,160), width=2)
+    d.rectangle([rx, sy, rx+rw, sy+sh], outline=(165, 145, 115), width=2)
     ih = 120
     draw_ill(n, rx+2, sy+2, rw-4, ih)
     badge_pill(d, rx+2, sy+2, rw-4, ih, n, status)
     ty2 = sy + ih + 8
     ty2 = textbox(d, f"s{n}-kicker", kick, SANS_B(19), rx+10, ty2, rw-20, CRIMSON, lh=24)
     ty2 = textbox(d, f"s{n}-head", head, SERIF_B(28), rx+10, ty2+2, rw-20, NAVY2, lh=34)
-    ty2 = textbox(d, f"s{n}-deck", deck, SERIF(20), rx+10, ty2+2, rw-20, (50,50,50), lh=25)
+    ty2 = textbox(d, f"s{n}-deck", deck, SERIF(20), rx+10, ty2+2, rw-20, (48, 44, 38), lh=25)
     textbox(d, f"s{n}-src", src, SANS(16), rx+10, ty2+3, rw-20, GREY, lh=20)
 
 # ---- 7. Grid 4-9 y 1030-1680 ----
@@ -778,14 +778,14 @@ for r in range(2):
         s = STORIES[3 + r*3 + c]
         gx = MX + c*(gw+24); gy = GY + r*325
         # card height fixed 315
-        d.rectangle([gx, gy, gx+gw, gy+315], outline=(190,180,160), width=2)
+        d.rectangle([gx, gy, gx+gw, gy+315], outline=(165, 145, 115), width=2)
         n, kick, head, deck, why, src, status = s
         draw_ill(n, gx+2, gy+2, gw-4, 140)
         badge_pill(d, gx+2, gy+2, gw-4, 140, n, status)
         ty3 = gy + 150
         ty3 = textbox(d, f"s{n}-kicker", kick, SANS_B(18), gx+10, ty3, gw-20, CRIMSON, lh=23)
         ty3 = textbox(d, f"s{n}-head", head, SERIF_B(26), gx+10, ty3+2, gw-20, NAVY2, lh=31)
-        ty3 = textbox(d, f"s{n}-deck", deck, SERIF(18), gx+10, ty3+2, gw-20, (50,50,50), lh=22)
+        ty3 = textbox(d, f"s{n}-deck", deck, SERIF(18), gx+10, ty3+2, gw-20, (48, 44, 38), lh=22)
         textbox(d, f"s{n}-src", src, SANS(15), gx+10, ty3+2, gw-20, GREY, lh=19)
 
 # ---- 8. Also-on + map/datecheck y 1695-1980 ----
@@ -824,7 +824,7 @@ for ci, col in enumerate(cols):
     yy = AY + 48
     for n, t in col:
         # number red bold + text wrapped 2 lines
-        textbox(d, f"also{n}", f"{n}  {t}", SANS(17), cx0, yy, colw-14, (40,40,40), lh=20, max_lines=2)
+        textbox(d, f"also{n}", f"{n}  {t}", SANS(17), cx0, yy, colw-14, (44, 38, 30), lh=20, max_lines=2)
         # recolour number: draw red number over start
         d.text((cx0, yy), str(n), font=SANS_B(17), fill=CRIMSON)
         yy += 42
@@ -836,7 +836,7 @@ mapw = W - MX - mapx
 d.text((mapx, AY), "WHERE IT HAPPENED — pins 1–9 as pictured", font=SANS_B(20), fill=NAVY)
 # dotted map
 mx0, my0, mw, mh = mapx, AY+32, mapw, 120
-d.rectangle([mx0, my0, mx0+mw, my0+mh], fill=(238, 242, 235), outline=(190,180,160), width=2)
+d.rectangle([mx0, my0, mx0+mw, my0+mh], fill=(228, 236, 222), outline=(165, 145, 115), width=2)
 # simplified continent polygons in lon/lat
 conts = [
     [(-168,66),(-140,70),(-120,72),(-95,80),(-80,73),(-55,60),(-65,45),(-75,35),(-80,25),(-97,16),(-105,20),(-125,40),(-155,58)],
@@ -858,7 +858,7 @@ for gx in range(mx0+6, mx0+mw-4, 8):
     for gy in range(my0+6, my0+mh-4, 8):
         lon = (gx-mx0)/mw*360-180; lat = 90-(gy-my0)/mh*180
         if any(inside(lon, lat, c) for c in conts):
-            d.ellipse([gx-2, gy-2, gx+2, gy+2], fill=(150,170,140))
+            d.ellipse([gx-2, gy-2, gx+2, gy+2], fill=(128, 156, 116))
 cities = [("Madrid",-3.7,40.4,1),("Shan",98,21,2),("Kyiv",30.5,50.4,3),("Kunar",71,34.8,4),("Ilocos",120.5,18.2,5),("Manchester",-2.2,53.5,6),("Tirana",19.8,41.3,7),("Taipei",121.5,25,8),("Kamchatka",158,53,9)]
 # nudge overlapping pins apart: Madrid/Manchester (~9px), Tirana/Kyiv (~18px) and
 # Ilocos/Taipei (~5px) sit closer than the 22px pin diameter, so pins 1 and 5
@@ -873,19 +873,19 @@ for name, lon, lat, n in cities:
     f = SANS_B(15)
     d.text((px-d.textlength(str(n), font=f)/2, py-8), str(n), font=f, fill=(255,255,255))
 textbox(d, "map-cities", "Madrid · Shan · Kyiv · Kunar · Ilocos · Manchester · Tirana · Taipei · Kamchatka",
-        SANS(15), mapx, my0+mh+4, mapw, (60,60,60), lh=18)
+        SANS(15), mapx, my0+mh+4, mapw, (66, 58, 46), lh=18)
 # DATE CHECK box
 dy = AY + 32 + 120 + 45
 d.rectangle([mapx, dy, mapx+mapw, dy+92], outline=CRIMSON, width=3)
 d.rectangle([mapx, dy, mapx+mapw, dy+30], fill=CRIMSON)
 d.text((mapx+10, dy+4), "DATE CHECK", font=SANS_B(20), fill=(255,255,255))
 textbox(d, "datecheck", "Every story happened on or was first reported on Sunday 29 Nov 2026. Left out: US Black Friday sales ($13.1bn, Sat 28). Tonight: Spain's new government; aftershocks off Los Angeles.",
-        SANS(15), mapx+10, dy+34, mapw-20, (40,40,40), lh=18)
+        SANS(15), mapx+10, dy+34, mapw-20, (44, 38, 30), lh=18)
 
 # ---- Footer ----
-d.line([MX, 2000, W-MX, 2000], fill=(180,170,150), width=2)
+d.line([MX, 2000, W-MX, 2000], fill=(158, 138, 108), width=2)
 textbox(d, "footer-legend", "OFFICIAL authority's own word  ·  REPORTED named outlets  ·  CLAIM one side's account, unverified  ·  ON RECORD named official",
-        SANS_B(18), MX, 2010, 1450, (60,60,60), lh=24)
+        SANS_B(18), MX, 2010, 1450, (66, 58, 46), lh=24)
 ft = "NEWS-29 — THE WORLD IN ONE DAY"; d.text((W-MX-d.textlength(ft, font=SANS_B(18)), 2010), ft, font=SANS_B(18), fill=CRIMSON)
 
 img.save(os.path.join(os.path.dirname(os.path.abspath(__file__)), "entry.png"))
